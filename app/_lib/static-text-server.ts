@@ -1182,6 +1182,11 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     goal5: { ar: "بناء شراكات بحثية مع معامل ومراكز دولية في مجال اختبارات اللغة.", en: "Build research partnerships with international labs and centers in the field of language testing." },
     goal6: { ar: "تأهيل باحثين متخصصين في مجال أبحاث اختبارات اللغوية.", en: "Qualify specialized researchers in the field of language testing research." },
   },
+  dropdown: {
+    searchPlaceholder: { ar: "ابحث...", en: "Search..." },
+    noResults: { ar: "لا توجد نتائج مطابقة", en: "No matching results" },
+  },
+
   faq: {
     allTab: { ar: "الكل", en: "All" },
     searchPlaceholder: { ar: "ابحث عن سؤالك هنا...", en: "Search for your question here..." },

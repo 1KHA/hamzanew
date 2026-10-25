@@ -46,6 +46,7 @@ export default function LocationInfo({
               optionLabel="label"
               trackBy="key"
               options={timezoneOptions}
+              searchable
               extraClass="w-full"
               value={field.value?.key}
               error={!!errors.timezone}
@@ -67,6 +68,7 @@ export default function LocationInfo({
               optionLabel="label"
               trackBy="key"
               options={countriesOptions}
+              searchable
               extraClass="w-full"
               value={field.value}
               getSelectedOptions={(opt: any) => field.onChange(opt.key)}

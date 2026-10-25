@@ -300,3 +300,86 @@
   border-color: var(--form-field-border-default, #d0d5dd);
   background-color: var(--form-field-background-default, #fff);
 }
+
+/* ── Searchable variant ──────────────────────────────────────────────
+   Only used when <Dropdown searchable />. The popup chrome moves to a
+   panel so the search box can stay pinned while the options scroll
+   underneath it; without this the input would scroll away with the list,
+   since .dropdown__list is itself the scrolling container. */
+.dropdown__panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md, 8px);
+  min-width: 100%;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid var(--border-neutral-primary, #d0d5dd);
+  background: var(--form-field-background-default, #fff);
+  box-shadow: var(--shadow-xl, 0 8px 24px rgba(16, 24, 40, 0.12));
+  max-height: 0;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height 0.2s ease, opacity 0.15s ease, padding 0.15s ease;
+}
+
+.dropdown__panel--open {
+  max-height: 376px;
+  padding: 8px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dropdown__search {
+  flex: 0 0 auto;
+}
+
+.dropdown__search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-md, 8px);
+  border: 1px solid var(--border-neutral-primary, #d0d5dd);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--form-field-background-default, #fff);
+  color: var(--text-default, #101828);
+  font: inherit;
+  outline: none;
+}
+
+.dropdown__search-input::placeholder {
+  color: var(--text-placeholder, #667085);
+}
+
+.dropdown__search-input:focus-visible {
+  border-color: var(--border-brand, #1b8354);
+  box-shadow: 0 0 0 3px rgba(27, 131, 84, 0.15);
+}
+
+.dropdown__no-results {
+  margin: 0;
+  padding: var(--spacing-md, 8px);
+  color: var(--text-placeholder, #667085);
+  text-align: center;
+}
+
+/* Inside a panel the list is no longer the popup itself — it is just the
+   scrollable region beneath the search box. */
+.dropdown__list--embedded {
+  position: static;
+  max-height: 300px;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  overflow-y: auto;
+  pointer-events: auto;
+  transition: none;
+}

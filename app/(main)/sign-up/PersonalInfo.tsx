@@ -175,6 +175,7 @@ export default function PersonalInfo({
               optionLabel="label"
               trackBy="key"
               options={countriesOptions}
+              searchable
               extraClass="w-full"
               value={field.value}
               getSelectedOptions={(opt: any) => field.onChange(opt.key)}
@@ -199,6 +200,7 @@ export default function PersonalInfo({
               optionLabel="label"
               trackBy="key"
               options={motherTongueOptions}
+              searchable
               extraClass="w-full"
               value={field.value?.key}
               getSelectedOptions={(opt: any) => field.onChange(opt)}

@@ -95,6 +95,7 @@ export default function EducationInfo({
               optionLabel="label"
               trackBy="key"
               options={motherTongueOptions}
+              searchable
               extraClass="w-full"
               value={field.value?.key}
               getSelectedOptions={(opt: any) => field.onChange(opt)}
