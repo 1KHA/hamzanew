@@ -11,6 +11,7 @@ import FormField from "@/app/components/form-field/FormField";
 import ControlledTextInput from "@/app/components/form-field/ControlledTextInput";
 import { NewUserFormValues } from "./SignUpForm";
 import { st } from "@/app/_lib/static-text";
+import { maxBirthDate } from "@/lib/birth-date";
 
 interface PersonalInfoProps {
   motherTongueOptions: any[];
@@ -147,13 +148,19 @@ export default function PersonalInfo({
               size="lg"
               variant="darker"
               error={!!errors.birthDate}
-              maxDate={new Date()}
+              // Dates newer than this are ineligible (under the minimum age),
+              // so the picker greys them out instead of letting the user pick
+              // a value the schema will immediately reject.
+              maxDate={maxBirthDate()}
               onChange={(date: any) => {
                 field.onChange(date ? String(date) : "");
               }}
             />
           )}
         />
+        <p id="birth-date-hint" className="text-sm-regular text-gray-500 mt-1">
+          {t("birthDateHint")}
+        </p>
       </FormField>
 
       <FormField label={t("nationalityLabel")} required error={errors.nationality?.message}>

@@ -8,6 +8,7 @@ import {
   identityNumberErrorKey,
   isValidIdentityNumber,
 } from "@/lib/identity-number";
+import { isOldEnough } from "@/lib/birth-date";
 import ProgressIndicator from "@/app/components/progress-indicator/ProgressIndicator";
 import Button from "@/app/components/button/Button";
 import NotificationToast from "@/app/components/notification-toast/NotificationToast";
@@ -122,7 +123,10 @@ function createSignUpSchema(getText: (key: string) => string) {
         .string()
         .min(1, getText("lastNameEnRequired"))
         .regex(/^[a-zA-Z\s'.-]+$/, getText("englishOnly")),
-      birthDate: z.string().min(1, getText("birthDateRequired")),
+      birthDate: z
+        .string()
+        .min(1, getText("birthDateRequired"))
+        .refine((val) => isOldEnough(val), getText("birthDateMinAge")),
       nationality: z.string().min(1, getText("nationalityRequired")),
       motherTongue: z.any().refine((val) => val && val.key, getText("motherTongueRequired")),
       identity: z.any().refine((val) => val && val.key, getText("identityRequired")),
