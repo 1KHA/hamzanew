@@ -28,10 +28,27 @@ export const AUTH_AND_BOOKING_ROUTES = [
   "/test-takers/booking",
 ];
 
-/** True when `path` belongs to a section that is currently switched off. */
+/** Research library (مكتبة الأبحاث) — hidden temporarily. */
+export const RESEARCH_LIBRARY_ENABLED = false;
+
+export const RESEARCH_LIBRARY_ROUTES = ["/research-library"];
+
+/** Every route prefix that is switched off right now. */
+function hiddenRoutes(): string[] {
+  return [
+    ...(AUTH_AND_BOOKING_ENABLED ? [] : AUTH_AND_BOOKING_ROUTES),
+    ...(RESEARCH_LIBRARY_ENABLED ? [] : RESEARCH_LIBRARY_ROUTES),
+  ];
+}
+
+/**
+ * True when `path` belongs to a section that is currently switched off.
+ *
+ * Matches the route itself and anything nested under it, but not a longer
+ * sibling name — "/profile" hides "/profile/tests" and not "/profiles".
+ */
 export function isHiddenRoute(path: string): boolean {
-  if (AUTH_AND_BOOKING_ENABLED) return false;
-  return AUTH_AND_BOOKING_ROUTES.some(
+  return hiddenRoutes().some(
     (route) => path === route || path.startsWith(`${route}/`)
   );
 }

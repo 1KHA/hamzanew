@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import PageHero from "@/app/components/page-hero/PageHero";
 import { st } from "@/app/_lib/static-text-server";
+import { isHiddenRoute } from "@/lib/feature-flags";
 import "./sitemap.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -138,7 +139,17 @@ export default async function SitemapPage(): Promise<ReactElement> {
     ],
   };
 
-  const sitemapData = getSitemapData(staticLocale);
+  // Drop links to sections that are switched off, and any category left empty
+  // as a result, so the sitemap never advertises an unreachable page.
+  const sitemapData = getSitemapData(staticLocale)
+    .map((entry) =>
+      isCategory(entry)
+        ? { ...entry, children: entry.children.filter((c) => !isHiddenRoute(c.href)) }
+        : entry
+    )
+    .filter((entry) =>
+      isCategory(entry) ? entry.children.length > 0 : !isHiddenRoute(entry.href)
+    );
 
   return (
     <main>
