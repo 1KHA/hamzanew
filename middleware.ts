@@ -1,13 +1,20 @@
 import { withAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
+import { isHiddenRoute } from "@/lib/feature-flags";
 
 export default withAuth(
   function middleware(request) {
-    // Check if user has a token 
+    // Check if user has a token
     const user = request.nextauth.token;
-    
+
     // The path the user is trying to access
     const path = request.nextUrl.pathname;
+
+    // Sections switched off in lib/feature-flags.ts are unreachable even by a
+    // typed or bookmarked URL — hiding the links alone would not be enough.
+    if (isHiddenRoute(path)) {
+      return NextResponse.redirect(new URL("/", request.url));
+    }
 
     // If an authenticated user tries to hit /sign-in or /sign-up, redirect them away to profile
     const isAuthRoute = path === "/sign-in" || path === "/sign-up";
@@ -36,6 +43,12 @@ export default withAuth(
     callbacks: {
       authorized: ({ req, token }) => {
         const path = req.nextUrl.pathname;
+
+        // Let hidden routes through to the middleware function above, which
+        // redirects them home. Returning false here instead would bounce the
+        // user to /sign-in — a page that is itself hidden.
+        if (isHiddenRoute(path)) return true;
+
         const protectedRoutes = ["/profile", "/test-takers/booking"]; // Add any other protected routes here
         const isProtectedRoute = protectedRoutes.some((route) => path.startsWith(route));
 

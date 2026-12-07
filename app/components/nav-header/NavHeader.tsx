@@ -13,6 +13,7 @@ import "./NavHeader.css";
 import { useSession, signOut } from "next-auth/react";
 import { t } from "@/app/_lib/translationContext";
 import { st } from "@/app/_lib/static-text";
+import { AUTH_AND_BOOKING_ENABLED } from "@/lib/feature-flags";
 
 // =============================================
 // ICON COMPONENT
@@ -449,6 +450,10 @@ function NavHeader({ translations, locale }: NavHeaderProps) {
             <ul className="header-nav__actions" role="list">
               {ACTION_ITEMS.map((action) => {
                 if (action.id === "sign-in") {
+                  // Sign-in (and the signed-in user menu) are hidden while the
+                  // auth/booking section is switched off.
+                  if (!AUTH_AND_BOOKING_ENABLED) return null;
+
                   return (
                     <li key={action.id} className={action.className}>
                       {session ? (

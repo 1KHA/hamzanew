@@ -8,6 +8,7 @@ import type { MenuItemType } from "./menuData";
 import "./MobileNav.css";
 import { t } from "@/app/_lib/translationContext";
 import { st } from "@/app/_lib/static-text";
+import { AUTH_AND_BOOKING_ENABLED } from "@/lib/feature-flags";
 
 // Resolve a menu label: try Liferay translations first, then fall back to
 // static-text for "scope.key" format (matching desktop MenuItem.tsx).
@@ -314,21 +315,24 @@ export default function MobileNav({
               {ACTION_ITEMS.map((action) =>
                 action.label ? (
                   action.id === "sign-in" ? (
-                    <Link
-                      key={action.id}
-                      href="/sign-in"
-                      className="dga-btn dga-btn--lg dga-btn--subtle"
-                      onClick={onClose}
-                      aria-label={st("navActions", "signIn")}
-                    >
-                      <Image
-                        src={action.icon}
-                        alt={st("navActions", "userIcon")}
-                        width={20}
-                        height={20}
-                      />
-                      <span>{st("navActions", action.label)}</span>
-                    </Link>
+                    // Hidden while the auth/booking section is switched off.
+                    !AUTH_AND_BOOKING_ENABLED ? null : (
+                      <Link
+                        key={action.id}
+                        href="/sign-in"
+                        className="dga-btn dga-btn--lg dga-btn--subtle"
+                        onClick={onClose}
+                        aria-label={st("navActions", "signIn")}
+                      >
+                        <Image
+                          src={action.icon}
+                          alt={st("navActions", "userIcon")}
+                          width={20}
+                          height={20}
+                        />
+                        <span>{st("navActions", action.label)}</span>
+                      </Link>
+                    )
                   ) : (
                     <Link
                       key={action.id}

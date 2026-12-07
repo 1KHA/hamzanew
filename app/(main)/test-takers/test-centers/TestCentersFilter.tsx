@@ -10,6 +10,7 @@ import type {
   TestCentersLabels,
 } from "./types";
 import styles from "./TestCenters.module.css";
+import { AUTH_AND_BOOKING_ENABLED } from "@/lib/feature-flags";
 
 interface TestCentersFilterProps {
   examCards: ExamCard[];
@@ -102,6 +103,10 @@ export default function TestCentersFilter({
   });
 
   const handleCardClick = (card: ExamCard) => {
+    // Booking is switched off — the centre list stays visible and informative,
+    // but the cards no longer navigate into the booking flow.
+    if (!AUTH_AND_BOOKING_ENABLED) return;
+
     const isClickable =
       card.registationStatus !== "unavailable" && Boolean(card.id);
 
