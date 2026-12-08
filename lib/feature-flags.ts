@@ -57,6 +57,14 @@ export const SITE_SEARCH_ENABLED = false;
 
 export const SITE_SEARCH_ROUTES = ["/search"];
 
+/* ── Page-level UI sections (not routes) ──────────────────────────────── */
+
+/** "آخر تعديل للصفحة: …" bar above the footer — hidden temporarily. */
+export const LAST_MODIFIED_ENABLED = false;
+
+/** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
+export const PAGE_FEEDBACK_ENABLED = false;
+
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [

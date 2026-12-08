@@ -4,6 +4,10 @@ import Link from "next/link";
 import FeedbackDynamic from "../feedback/FeedbackDynamic";
 import FooterAccessibilityTools from "./FooterAccessibilityTools";
 import { st } from "@/app/_lib/static-text-server";
+import {
+  LAST_MODIFIED_ENABLED,
+  PAGE_FEEDBACK_ENABLED,
+} from "@/lib/feature-flags";
 
 function ExternalIcon() {
   return (
@@ -39,16 +43,18 @@ function Footer({ locale }: FooterProps) {
 
   return (
     <>
-      <div className="content !flex !items-start !gap-2 !py-4 !mt-4 !h-[52px]">
-        <LastModified
-          date="31/12/2026"
-          time={st("footer", "timePm", locale)}
-          variant="light"
-          locale={locale}
-        />
-      </div>
+      {LAST_MODIFIED_ENABLED && (
+        <div className="content !flex !items-start !gap-2 !py-4 !mt-4 !h-[52px]">
+          <LastModified
+            date="31/12/2026"
+            time={st("footer", "timePm", locale)}
+            variant="light"
+            locale={locale}
+          />
+        </div>
+      )}
 
-      <FeedbackDynamic />
+      {PAGE_FEEDBACK_ENABLED && <FeedbackDynamic />}
 
       <footer aria-label={st("footer", "footerAria", locale)} style={{ backgroundColor: "#074D31" }}>
         <div className="custom-container">
