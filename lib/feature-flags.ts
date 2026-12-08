@@ -65,6 +65,16 @@ export const LAST_MODIFIED_ENABLED = false;
 /** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
 export const PAGE_FEEDBACK_ENABLED = false;
 
+/**
+ * "موقع حكومي مسجل لدى هيئة الحكومة الرقمية" badge, its "كيف تتحقق" toggle and
+ * the verification panel — hidden temporarily.
+ *
+ * Only the badge is hidden, not the bar it sits in: the language switcher
+ * (عربي / English) shares that row and is the sole way to change language on
+ * desktop, so the bar itself must stay.
+ */
+export const DGA_BADGE_ENABLED = false;
+
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [
