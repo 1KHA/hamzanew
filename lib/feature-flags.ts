@@ -45,11 +45,24 @@ export const RESEARCH_PAGES_ROUTES = [
   "/statistics-and-reports",
 ];
 
+/**
+ * Site-wide search ("ابدأ بحثك هنا") — hidden temporarily.
+ *
+ * Not a research page: it searches the whole site. It is still backed by 12
+ * placeholder entries in _data/searchResultsData.ts whose links point at
+ * /articles/* and /events/*, routes that do not exist — so every result is a
+ * dead link until the search is wired to real content.
+ */
+export const SITE_SEARCH_ENABLED = false;
+
+export const SITE_SEARCH_ROUTES = ["/search"];
+
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [
     ...(AUTH_AND_BOOKING_ENABLED ? [] : AUTH_AND_BOOKING_ROUTES),
     ...(RESEARCH_PAGES_ENABLED ? [] : RESEARCH_PAGES_ROUTES),
+    ...(SITE_SEARCH_ENABLED ? [] : SITE_SEARCH_ROUTES),
   ];
 }
 
