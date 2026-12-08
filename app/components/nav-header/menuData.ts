@@ -1,4 +1,6 @@
 // menuData.ts
+import { isHiddenRoute } from "@/lib/feature-flags";
+
 export type MenuItemType = {
   id: string;
   label: string;
@@ -18,7 +20,7 @@ export type SubmenuItem = {
   icon: string;
 };
 
-export const MENU_DATA: MenuItemType[] = [
+const RAW_MENU_DATA: MenuItemType[] = [
   {
     id: "home",
     label: "hamza-navigation-menu-home",
@@ -190,6 +192,32 @@ export const MENU_DATA: MenuItemType[] = [
     ],
   },
 ];
+
+/**
+ * Navigation with links to switched-off sections removed (see
+ * lib/feature-flags.ts). Filtering here rather than in each consumer means the
+ * desktop header, the mobile menu and the active-item lookup all stay in sync,
+ * and restoring a section needs no change to this file.
+ *
+ * A submenu column with no remaining items is dropped, and a top-level entry
+ * left with no columns is dropped too — so no empty menus are rendered.
+ */
+export const MENU_DATA: MenuItemType[] = RAW_MENU_DATA.map((item) => {
+  if (!item.submenuColumns) return item;
+
+  const submenuColumns = item.submenuColumns
+    .map((column) => ({
+      ...column,
+      items: column.items.filter((entry) => !isHiddenRoute(entry.href)),
+    }))
+    .filter((column) => column.items.length > 0);
+
+  return { ...item, submenuColumns };
+}).filter((item) => {
+  if (item.href && isHiddenRoute(item.href)) return false;
+  if (item.hasSubmenu) return (item.submenuColumns?.length ?? 0) > 0;
+  return true;
+});
 
 export const ACTION_ITEMS = [
   {

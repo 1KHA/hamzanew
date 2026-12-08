@@ -26,18 +26,30 @@ export const AUTH_AND_BOOKING_ROUTES = [
   "/activate-account",
   "/profile",
   "/test-takers/booking",
+  // The centre list exists to start a booking, so it goes with the flow.
+  "/test-takers/test-centers",
 ];
 
-/** Research library (مكتبة الأبحاث) — hidden temporarily. */
-export const RESEARCH_LIBRARY_ENABLED = false;
+/**
+ * The two research sub-pages — hidden temporarily:
+ *   الأبحاث ← أحدث الأبحاث        → /research-library
+ *   الأبحاث ← التقارير والإحصائيات → /statistics-and-reports
+ *
+ * The parent "الأبحاث" menu stays, since معمل الأبحاث and طلب خدمة بحثية are
+ * still live under it.
+ */
+export const RESEARCH_PAGES_ENABLED = false;
 
-export const RESEARCH_LIBRARY_ROUTES = ["/research-library"];
+export const RESEARCH_PAGES_ROUTES = [
+  "/research-library",
+  "/statistics-and-reports",
+];
 
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [
     ...(AUTH_AND_BOOKING_ENABLED ? [] : AUTH_AND_BOOKING_ROUTES),
-    ...(RESEARCH_LIBRARY_ENABLED ? [] : RESEARCH_LIBRARY_ROUTES),
+    ...(RESEARCH_PAGES_ENABLED ? [] : RESEARCH_PAGES_ROUTES),
   ];
 }
 
