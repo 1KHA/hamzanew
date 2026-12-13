@@ -1187,6 +1187,14 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     noResults: { ar: "لا توجد نتائج مطابقة", en: "No matching results" },
   },
 
+  notFound: {
+    imageAlt: { ar: "خطأ 404 - الصفحة غير موجودة", en: "404 - Page not found" },
+    heading: { ar: "حدث خطأ", en: "Something went wrong" },
+    message: { ar: "عذراً، لم نستطع إيجاد الصفحة التي تبحث عنها", en: "Sorry, we couldn't find the page you're looking for" },
+    requestedPathLabel: { ar: "الرابط المطلوب:", en: "Requested URL:" },
+    backHome: { ar: "الرجوع للصفحة الرئيسة", en: "Back to home" },
+  },
+
   faq: {
     allTab: { ar: "الكل", en: "All" },
     searchPlaceholder: { ar: "ابحث عن سؤالك هنا...", en: "Search for your question here..." },

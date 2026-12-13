@@ -1,20 +1,16 @@
 import { withAuth } from "next-auth/middleware";
+import type { NextRequestWithAuth } from "next-auth/middleware";
 import { NextResponse } from "next/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
 import { isHiddenRoute } from "@/lib/feature-flags";
 
-export default withAuth(
+const authMiddleware = withAuth(
   function middleware(request) {
     // Check if user has a token
     const user = request.nextauth.token;
 
     // The path the user is trying to access
     const path = request.nextUrl.pathname;
-
-    // Sections switched off in lib/feature-flags.ts are unreachable even by a
-    // typed or bookmarked URL — hiding the links alone would not be enough.
-    if (isHiddenRoute(path)) {
-      return NextResponse.redirect(new URL("/", request.url));
-    }
 
     // If an authenticated user tries to hit /sign-in or /sign-up, redirect them away to profile
     const isAuthRoute = path === "/sign-in" || path === "/sign-up";
@@ -43,12 +39,6 @@ export default withAuth(
     callbacks: {
       authorized: ({ req, token }) => {
         const path = req.nextUrl.pathname;
-
-        // Let hidden routes through to the middleware function above, which
-        // redirects them home. Returning false here instead would bounce the
-        // user to /sign-in — a page that is itself hidden.
-        if (isHiddenRoute(path)) return true;
-
         const protectedRoutes = ["/profile", "/test-takers/booking"]; // Add any other protected routes here
         const isProtectedRoute = protectedRoutes.some((route) => path.startsWith(route));
 
@@ -66,6 +56,29 @@ export default withAuth(
     },
   }
 );
+
+/**
+ * Switched-off sections (lib/feature-flags.ts) answer 404 — the page behaves as
+ * if it does not exist, rather than hinting that something is hidden there.
+ *
+ * This runs BEFORE withAuth on purpose. withAuth bails out early on its own
+ * `pages.signIn` / `pages.error` paths to avoid redirect loops (see
+ * next-auth/src/next/middleware.ts), so a check placed inside its callback
+ * never executes for /sign-in — which is exactly the page we must block.
+ */
+export default function middleware(request: NextRequest, event: NextFetchEvent) {
+  if (isHiddenRoute(request.nextUrl.pathname)) {
+    // Rewrite so the URL stays put and Next renders app/not-found.tsx, with an
+    // explicit 404 status for crawlers and monitoring.
+    return NextResponse.rewrite(new URL("/_not-found", request.url), {
+      status: 404,
+    });
+  }
+
+  // withAuth attaches `nextauth` to the request itself, so its handler is typed
+  // for the enriched shape it creates rather than the one Next hands us here.
+  return authMiddleware(request as NextRequestWithAuth, event);
+}
 
 // See "Matching Paths" below to learn more
 export const config = {
