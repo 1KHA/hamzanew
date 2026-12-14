@@ -70,12 +70,12 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     readMore: { ar: "قراءة المزيد", en: "Read More" },
 
     /* ── Metadata & Hero ──────────────────────────────────────────────────── */
-    metaTitle: { ar: "الاخبار", en: "News" },
+    metaTitle: { ar: "الأخبار", en: "News" },
     metaDescription: {
       ar: "نقدّم أحدث الأخبار والمقالات المتخصصة في اختبارات همزة وتطوير الاختبارات المعيارية للغة العربية",
       en: "We present the latest news and articles specialized in Hamza tests and the development of standardized Arabic language tests.",
     },
-    heroTitle: { ar: "الاخبار", en: "News" },
+    heroTitle: { ar: "الأخبار", en: "News" },
     heroDescription: {
       ar: "نقدّم أحدث الأخبار والمقالات المتخصصة في اختبارات همزة وتطوير الاختبارات المعيارية للغة العربية",
       en: "We present the latest news and articles specialized in Hamza tests and the development of standardized Arabic language tests.",
@@ -83,7 +83,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
 
     /* ── Breadcrumbs ──────────────────────────────────────────────────────── */
     breadcrumbHome: { ar: "الرئيسة", en: "Home" },
-    breadcrumbNews: { ar: "الاخبار", en: "News" },
+    breadcrumbNews: { ar: "الأخبار", en: "News" },
     breadcrumbDetails: { ar: "تفاصيل الخبر", en: "News Details" },
     breadcrumbLatestNews: { ar: "آخر الأخبار", en: "Latest News" },
 
@@ -98,7 +98,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     noResults: { ar: "لا توجد نتائج بحث مطابقة", en: "No matching search results" },
     clearSearch: { ar: "مسح البحث", en: "Clear search" },
     notFoundTitle: { ar: "المقال غير موجود", en: "Article not found" },
-    latestNewsHeading: { ar: "آخر الاخبار", en: "Latest News" },
+    latestNewsHeading: { ar: "آخر الأخبار", en: "Latest News" },
     latestCoverageHeading: { ar: "آخر التغطيات", en: "Latest Coverage" },
     ariaNewsList: { ar: "قائمة الأخبار والمقالات", en: "News and Articles List" },
     ariaNewsGrid: { ar: "شبكة الأخبار", en: "News Grid" },
@@ -140,7 +140,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     },
     breadcrumbHome: { ar: "الرئيسة", en: "Home" },
     breakingNewsHeader: { ar: "آخر الأخبار", en: "Breaking News" },
-    latestNewsTitle: { ar: "آخر الاخبار", en: "Latest News" },
+    latestNewsTitle: { ar: "آخر الأخبار", en: "Latest News" },
     viewAllBtn: { ar: "عرض الكل", en: "View All" },
     latestCoverageTitle: { ar: "آخر التغطيات", en: "Latest Coverage" },
     readMoreBtn: { ar: "قراءة المزيد", en: "Read More" },
@@ -268,7 +268,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     tiktok: { ar: "تيك توك", en: "TikTok" },
     email: { ar: "البريد الإلكتروني", en: "Email" },
     termsConditions: { ar: "الشروط و الأحكام", en: "Terms & Conditions" },
-    faq: { ar: "الاسئلة الشائعة", en: "FAQ" },
+    faq: { ar: "الأسئلة الشائعة", en: "FAQ" },
     sitemap: { ar: "خريطة الموقع", en: "Sitemap" },
     copyright: { ar: "جميع الحقوق محفوظة لمجمع الملك سلمان العالمي للغة العربية © 2026", en: "All rights reserved to the King Salman Global Academy for Arabic Language © 2026" },
     ksaaLabel: { ar: "مجمع الملك سلمان العالمي للغة العربية", en: "King Salman Global Academy for Arabic Language" },
@@ -1232,7 +1232,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     languageTestingLab: { ar: "معمل أبحاث الاختبارات اللغوية", en: "Arabic Language Testing Research Laboratory" },
     researchServiceRequest: { ar: "طلب خدمة بحثية", en: "Research Service Request" },
     research: { ar: "الأبحاث", en: "Research" },
-    news: { ar: "الاخبار", en: "News" },
+    news: { ar: "الأخبار", en: "News" },
     iconAlt: { ar: "أيقونة", en: "Icon:" },
     submenuSuffixAria: { ar: "، قائمة فرعية", en: ", submenu" },
     submenuOfAria: { ar: "قائمة {label} الفرعية", en: "{label} submenu" },
@@ -1661,7 +1661,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     /* ── Research children ────────────────────────────────────────────────── */
     researchLibrary: { ar: "مكتبة الأبحاث", en: "Research Library" },
     researchStats: { ar: "التقارير والإحصائيات", en: "Reports & Statistics" },
-    researchLab: { ar: "معمل ابحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
+    researchLab: { ar: "معمل أبحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
     researchServiceRequest: { ar: "طلب خدمة بحثية", en: "Research Service Request" },
 
     /* ── News children ────────────────────────────────────────────────────── */

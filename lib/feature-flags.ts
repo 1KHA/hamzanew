@@ -57,6 +57,16 @@ export const SITE_SEARCH_ENABLED = false;
 
 export const SITE_SEARCH_ROUTES = ["/search"];
 
+/**
+ * الأخبار ← آخر الأخبار (/news/latest) — hidden temporarily.
+ *
+ * Only this sub-page: the news listing at /news stays live, as do the article
+ * detail pages under /news/details/*.
+ */
+export const LATEST_NEWS_ENABLED = false;
+
+export const LATEST_NEWS_ROUTES = ["/news/latest"];
+
 /* ── Page-level UI sections (not routes) ──────────────────────────────── */
 
 /** "آخر تعديل للصفحة: …" bar above the footer — hidden temporarily. */
@@ -81,6 +91,7 @@ function hiddenRoutes(): string[] {
     ...(AUTH_AND_BOOKING_ENABLED ? [] : AUTH_AND_BOOKING_ROUTES),
     ...(RESEARCH_PAGES_ENABLED ? [] : RESEARCH_PAGES_ROUTES),
     ...(SITE_SEARCH_ENABLED ? [] : SITE_SEARCH_ROUTES),
+    ...(LATEST_NEWS_ENABLED ? [] : LATEST_NEWS_ROUTES),
   ];
 }
 
