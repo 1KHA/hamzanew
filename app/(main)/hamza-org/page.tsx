@@ -5,14 +5,28 @@ import { fetchContentWithKey } from "@/app/_lib/content-service";
 import { extractFields, extractList } from "@/app/_lib/helper-service";
 import { getTranslations } from "@/app/_lib/getTranslations";
 import { cookies } from "next/headers";
+import { st } from "@/app/_lib/static-text-server";
+
+/** "ar" | "en" from the lang cookie, the same switch the rest of the site uses. */
+async function getStaticLocale(): Promise<"ar" | "en"> {
+  const cookieStore = await cookies();
+  return cookieStore.get("lang")?.value === "en-US" ? "en" : "ar";
+}
 
 /**
  * Metadata for the Hamza Organization page.
+ *
+ * generateMetadata rather than a static `metadata` export: the latter cannot
+ * read the lang cookie, so the browser tab title stayed Arabic in English.
  */
-export const metadata: Metadata = {
-  title: "المنظمات",
-  description: "",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getStaticLocale();
+
+  return {
+    title: st("hamzaOrg", "metaTitle", locale),
+    description: "",
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -76,16 +90,13 @@ const staticSanderdOrg = [
   },
 ];
 
-const staticHeroConfig = {
-  title: "المنظمات",
-  description:
-    "اختبارات همزة هي اختبارات لغوية معيارية مُعدة من مجمع الملك سلمان العالمي للغة العربية لقياس كفايات اللغة العربية للناطقين بغيرها ومستندة إلى الإطار الأوروبي المرجعي المشترك للغات (Common European Framework of Reference for Languages - CEFR).",
-  bgColor: "#FFF",
-};
+const HERO_BG_COLOR = "#FFF";
 
 export default async function HamzaOrgPage() {
   const cookieStore = await cookies();
   const locale = cookieStore.get("lang")?.value || "ar-SA";
+  // st() takes "ar" | "en"; `locale` above is the full cookie value ("ar-SA").
+  const staticLocale: "ar" | "en" = locale === "en-US" ? "en" : "ar";
 
   // Fetch translations and all Liferay content in parallel
   const [
@@ -132,9 +143,13 @@ export default async function HamzaOrgPage() {
     "descriptionText",
   ]) as { titleText?: string; descriptionText?: string };
 
-  const heroTitle = orgHeaderFields?.titleText || staticHeroConfig.title;
+  // Liferay content still wins; the fallbacks now follow the active locale
+  // instead of always being Arabic.
+  const heroTitle =
+    orgHeaderFields?.titleText || st("hamzaOrg", "heroTitle", staticLocale);
   const heroDescription =
-    orgHeaderFields?.descriptionText || staticHeroConfig.description;
+    orgHeaderFields?.descriptionText ||
+    st("hamzaOrg", "heroDescription", staticLocale);
 
   /* ── Section 2: Academic Institutions Tile Cards ── */
   const academicInstitutionsList = extractList(
@@ -228,7 +243,7 @@ export default async function HamzaOrgPage() {
           "/hamza-org": {
             title: heroTitle,
             description: heroDescription,
-            bgColor: "#FFF",
+            bgColor: HERO_BG_COLOR,
           },
         }}
         defaultRoute="/hamza-org"

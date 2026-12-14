@@ -1154,14 +1154,14 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     l43Title: { ar: "التقييم والتحسين الذاتي", en: "Self-Assessment and Improvement" },
   },
   languageTestingLab: {
-    metaTitle: { ar: "معمل ابحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
+    metaTitle: { ar: "معمل أبحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
     metaDescription: {
       ar: "منصة متخصصة في تطوير ودراسة أدوات القياس والتقويم في اللغة العربية. يهدف إلى دعم الابتكار العلمي وتعزيز موثوقية الاختبارات وفق المعايير الدولية.",
       en: "A specialized platform for developing and studying measurement and assessment tools in the Arabic language. It aims to support scientific innovation and enhance test reliability according to international standards.",
     },
     breadcrumbHome: { ar: "الرئيسة", en: "Home" },
     breadcrumbResearch: { ar: "الأبحاث", en: "Research" },
-    breadcrumbLab: { ar: "معمل ابحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
+    breadcrumbLab: { ar: "معمل أبحاث الاختبارات اللغوية", en: "Language Testing Research Lab" },
     visionTitle: { ar: "الرؤية", en: "Vision" },
     visionDesc: {
       ar: "أن يكون معمل أبحاث الاختبارات اللغوية العربية المرجع البحثي الأول عربياً وعالمياً في دراسة وتطوير المعرفة العلمية المرتبطة بالاختبارات اللغوية.",
@@ -1195,6 +1195,19 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     backHome: { ar: "الرجوع للصفحة الرئيسة", en: "Back to home" },
   },
 
+  loading: {
+    label: { ar: "جارٍ التحميل...", en: "Loading..." },
+  },
+
+  hamzaOrg: {
+    heroTitle: { ar: "المنظمات", en: "Organizations" },
+    heroDescription: {
+      ar: "اختبارات همزة هي اختبارات لغوية معيارية مُعدة من مجمع الملك سلمان العالمي للغة العربية لقياس كفايات اللغة العربية للناطقين بغيرها ومستندة إلى الإطار الأوروبي المرجعي المشترك للغات (Common European Framework of Reference for Languages - CEFR).",
+      en: "Hamza tests are standardized language tests developed by the King Salman Global Academy for Arabic Language to measure Arabic language proficiency for non-native speakers, based on the Common European Framework of Reference for Languages (CEFR).",
+    },
+    metaTitle: { ar: "المنظمات", en: "Organizations" },
+  },
+
   faq: {
     heroTitle: { ar: "الأسئلة الشائعة", en: "Frequently Asked Questions" },
     heroDescription: {
@@ -1216,7 +1229,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
   },
 
   nav: {
-    languageTestingLab: { ar: "معمل ابحاث الاختبارات اللغوية", en: "Arabic Language Testing Research Laboratory" },
+    languageTestingLab: { ar: "معمل أبحاث الاختبارات اللغوية", en: "Arabic Language Testing Research Laboratory" },
     researchServiceRequest: { ar: "طلب خدمة بحثية", en: "Research Service Request" },
     research: { ar: "الأبحاث", en: "Research" },
     news: { ar: "الاخبار", en: "News" },
