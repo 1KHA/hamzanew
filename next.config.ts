@@ -108,6 +108,25 @@ const allowLocalHosts = true;
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
+  /**
+   * Strip debug logging from production builds.
+   *
+   * The codebase logs liberally for development (data-layer tracing, booking
+   * flow, translation lookups). In a client component those calls ship to the
+   * browser and show up in DevTools → Console on the public site; some also
+   * print API payloads. This removes them at build time, so `next dev` keeps
+   * every log while `next build` ships none.
+   *
+   * `console.error` / `console.warn` are kept: they are what surfaces real
+   * failures in server logs and in the browser, and dropping them would make
+   * production issues invisible.
+   */
+  compiler: {
+    removeConsole:
+      process.env.NODE_ENV === "production"
+        ? { exclude: ["error", "warn"] }
+        : false,
+  },
   // optimizePackageImports: ["platformscode-new-react"],
   images: {
     formats: ["image/webp"],

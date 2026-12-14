@@ -1,22 +1,31 @@
 import type { ReactElement } from "react";
 import PageHero from "@/app/components/page-hero/PageHero";
 import { Metadata } from "next";
+import { cookies } from "next/headers";
 import FAQ from "./FAQ";
 import { fetchContentWithKey } from "@/app/_lib/content-service";
 import { extractFAQTabs } from "@/app/_lib/helper-service";
 import { getTranslations } from "@/app/_lib/getTranslations";
+import { st } from "@/app/_lib/static-text-server";
 
-const HERO_CONFIG = {
-  title: "الأسئلة الشائعة",
-  description: "اعثر على إجابات للأسئلة الشائعة حول خدماتنا وسياساتنا.",
-  bgColor: "#F7FDF9",
-};
+const HERO_BG_COLOR = "#F7FDF9";
 
-export const metadata: Metadata = {
-  title: "الأسئلة الشائعة",
-  description:
-    "استكشف الأسئلة الشائعة حول اختبارات همزة، خدماتنا، وسياساتنا. اعثر على إجابات سريعة لمشاكل التقنية والحسابات.",
-};
+/** "ar" | "en" from the lang cookie, the same switch the rest of the site uses. */
+async function getLocale(): Promise<"ar" | "en"> {
+  const cookieStore = await cookies();
+  return cookieStore.get("lang")?.value === "en-US" ? "en" : "ar";
+}
+
+// A static `metadata` export cannot read the cookie, so the browser tab title
+// stayed Arabic in English. generateMetadata runs per request and can.
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+
+  return {
+    title: st("faq", "metaTitle", locale),
+    description: st("faq", "metaDescription", locale),
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -150,9 +159,13 @@ const fallbackItems = [
 ];
 
 export default async function FAQPage(): Promise<ReactElement> {
+  const locale = await getLocale();
+
   let items = fallbackItems;
-  let heroTitle = HERO_CONFIG.title;
-  let heroDescription = HERO_CONFIG.description;
+  // Fallbacks only — a Liferay value still wins below when one exists. These
+  // now follow the active locale instead of always being Arabic.
+  let heroTitle = st("faq", "heroTitle", locale);
+  let heroDescription = st("faq", "heroDescription", locale);
 
   try {
     const [content, translations] = await Promise.all([
@@ -185,10 +198,11 @@ export default async function FAQPage(): Promise<ReactElement> {
     });
 
     heroTitle =
-      translations?.["hamza-page-contact-us-title"] || HERO_CONFIG.title;
+      translations?.["hamza-page-contact-us-title"] ||
+      st("faq", "heroTitle", locale);
     heroDescription =
       translations?.["hamza-page-contact-us-description"] ||
-      HERO_CONFIG.description;
+      st("faq", "heroDescription", locale);
 
     if (faqTabs && faqTabs.length > 0) {
       items = faqTabs.flatMap((tab: any, tabIndex: number) =>
@@ -210,7 +224,11 @@ export default async function FAQPage(): Promise<ReactElement> {
     console.error("[FAQ Page] Error fetching FAQ content:", error);
   }
 
-  const hero = { ...HERO_CONFIG, title: heroTitle, description: heroDescription };
+  const hero = {
+    title: heroTitle,
+    description: heroDescription,
+    bgColor: HERO_BG_COLOR,
+  };
 
   return (
     <main>
@@ -222,7 +240,7 @@ export default async function FAQPage(): Promise<ReactElement> {
 
       <section className="bg-white" aria-labelledby="faq-main-heading">
         <h1 id="faq-main-heading" className="sr-only">
-          الأسئلة الشائعة والدعم الفني
+          {st("faq", "mainHeading", locale)}
         </h1>
         <FAQ items={items} />
       </section>

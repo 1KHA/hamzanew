@@ -179,13 +179,6 @@ export function getCountryDropdownOptions(
   globalLabel = "Global"
 ) {
   const availableCodes = new Set(availableCountries.map((c) => c.code));
-  const registryCodes = COUNTRY_STATS_REGISTRY.map((e) => e.code);
-
-  console.log(
-    `[Stats] Available country codes from API:`,
-    Array.from(availableCodes)
-  );
-  console.log(`[Stats] Registry country codes:`, registryCodes);
 
   // Build a lookup for localized names from the API
   const nameMap = new Map(availableCountries.map((c) => [c.code, c.name]));
@@ -196,8 +189,6 @@ export function getCountryDropdownOptions(
     label: nameMap.get(entry.code) || entry.name,
     value: entry.code,
   }));
-
-  console.log(`[Stats] Matched countries for dropdown: ${countryOptions.length}`);
 
   return [
     { label: globalLabel, value: "global" },

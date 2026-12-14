@@ -1196,6 +1196,17 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
   },
 
   faq: {
+    heroTitle: { ar: "الأسئلة الشائعة", en: "Frequently Asked Questions" },
+    heroDescription: {
+      ar: "اعثر على إجابات للأسئلة الشائعة حول خدماتنا وسياساتنا.",
+      en: "Find answers to frequently asked questions about our services and policies.",
+    },
+    metaTitle: { ar: "الأسئلة الشائعة", en: "Frequently Asked Questions" },
+    metaDescription: {
+      ar: "استكشف الأسئلة الشائعة حول اختبارات همزة، خدماتنا، وسياساتنا. اعثر على إجابات سريعة لمشاكل التقنية والحسابات.",
+      en: "Explore frequently asked questions about Hamza tests, our services, and our policies. Find quick answers to technical and account issues.",
+    },
+    mainHeading: { ar: "الأسئلة الشائعة والدعم الفني", en: "Frequently Asked Questions and Technical Support" },
     allTab: { ar: "الكل", en: "All" },
     searchPlaceholder: { ar: "ابحث عن سؤالك هنا...", en: "Search for your question here..." },
     searchBtn: { ar: "بحث", en: "Search" },

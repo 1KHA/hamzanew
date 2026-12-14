@@ -120,8 +120,11 @@ export default function TestBookingBaseClient({
                     <AppointmentDetails
                       selectedDate={selectedDate}
                       selectedTime={selectedTime}
-                      onPrevious={() => console.log("Previous clicked")}
-                      onNext={() => console.log("Next clicked")}
+                      // No-op placeholders: this preview has no step
+                      // navigation yet. Kept as empty handlers because
+                      // AppointmentDetails requires both props.
+                      onPrevious={() => {}}
+                      onNext={() => {}}
                       translations={translations}
                     />
                   </div>
