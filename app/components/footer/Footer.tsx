@@ -233,13 +233,15 @@ function Footer({ locale }: FooterProps) {
                 <div className="footer-link footer-copyright-text">
                   {st("footer", "copyright", locale)}
                 </div>
-                <LastModified
-                  label={st("footer", "lastModifiedSiteLabel", locale)}
-                  date="31/12/2026"
-                  time={st("footer", "timePm", locale)}
-                  variant="dark"
-                  locale={locale}
-                />
+                {LAST_MODIFIED_ENABLED && (
+                  <LastModified
+                    label={st("footer", "lastModifiedSiteLabel", locale)}
+                    date="31/12/2026"
+                    time={st("footer", "timePm", locale)}
+                    variant="dark"
+                    locale={locale}
+                  />
+                )}
               </div>
             </div>
 

@@ -69,7 +69,11 @@ export const LATEST_NEWS_ROUTES = ["/news/latest"];
 
 /* ── Page-level UI sections (not routes) ──────────────────────────────── */
 
-/** "آخر تعديل للصفحة: …" bar above the footer — hidden temporarily. */
+/**
+ * Both "last modified" displays — hidden temporarily:
+ *   "آخر تعديل للصفحة: …" — the bar above the footer
+ *   "آخر تعديل للموقع: …"  — the line inside the footer copyright block
+ */
 export const LAST_MODIFIED_ENABLED = false;
 
 /** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
