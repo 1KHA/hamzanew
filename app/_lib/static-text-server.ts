@@ -811,9 +811,9 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     sectionSpeakingDesc: { ar: "قياس دقة لغتك وطلاقتك في استخدام اللغة في المحادثات العامة.", en: "Measuring your language accuracy and fluency in general conversations." },
     /* ── Info cards ────────────────────────────────────────────────────────── */
     infoDurationTitle: { ar: "مدة الاختبار", en: "Test Duration" },
-    infoDurationDesc: { ar: "(170) دقيقة", en: "(170) minutes" },
+    infoDurationDesc: { ar: "(١٥٥) دقيقة", en: "(155) minutes" },
     infoQuestionsTitle: { ar: "عدد أسئلة الاختبار", en: "Number of Test Questions" },
-    infoQuestionsDesc: { ar: "(95) سؤال", en: "(95) questions" },
+    infoQuestionsDesc: { ar: "(٨٥) سؤال", en: "(85) questions" },
     infoRemoteTitle: { ar: "يُطبَّق الاختبار", en: "Test Application" },
     infoRemoteDesc: { ar: "حضوري و عن بُعد", en: "In-person and remote" },
     infoCentersTitle: { ar: "يُطبَّق الاختبار", en: "Test Application" },

@@ -41,7 +41,7 @@ export function getQuestionTypes(locale?: "ar" | "en"): TestSection[] {
       iconAlt: st("generalTest", "sectionWritingTitle", locale),
       title: st("generalTest", "sectionWritingTitle", locale),
       description: st("generalTest", "sectionWritingDesc", locale),
-      questionCount: "2",
+      questionCount: "٢",
     },
     {
       id: 4,
@@ -49,7 +49,7 @@ export function getQuestionTypes(locale?: "ar" | "en"): TestSection[] {
       iconAlt: st("generalTest", "sectionSpeakingTitle", locale),
       title: st("generalTest", "sectionSpeakingTitle", locale),
       description: st("generalTest", "sectionSpeakingDesc", locale),
-      questionCount: "5",
+      questionCount: "٣",
     },
   ];
 }

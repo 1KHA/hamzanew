@@ -5,6 +5,7 @@ import Button from "@/app/components/button/Button";
 import Card from "@/app/components/card/Card";
 import Carousel from "@/app/components/carousel/Carousel";
 import { st } from "@/app/_lib/static-text";
+import { HOME_NEWS_READ_MORE_ENABLED } from "@/lib/feature-flags";
 
 interface NewsSectionProps {
   articles: any[];
@@ -42,7 +43,7 @@ export default function NewsSection({ articles }: NewsSectionProps) {
               title={article.title}
               description={article.description}
               image={article.image}
-              showPrimaryAction
+              showPrimaryAction={HOME_NEWS_READ_MORE_ENABLED}
               primaryActionLabel={st("news", "readMore")}
               buttonColor="secondary"
               showPrimaryIcon={false}

@@ -89,6 +89,15 @@ export const PAGE_FEEDBACK_ENABLED = false;
  */
 export const DGA_BADGE_ENABLED = false;
 
+/**
+ * "اقرأ المزيد" button on the home page news cards — hidden temporarily.
+ *
+ * The cards themselves are not clickable (only their buttons navigate), so with
+ * this off a card is read-only. The "عرض الكل" button above the carousel still
+ * leads to /news, which keeps the articles reachable.
+ */
+export const HOME_NEWS_READ_MORE_ENABLED = false;
+
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [

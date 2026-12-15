@@ -137,8 +137,8 @@ export default function GeneralTestContent({
     "الاستماع": "40",
     "استيعاب المقروء": "25",
     "القراءة": "40",
-    "الكتابة": "2",
-    "التحدث": "5",
+    "الكتابة": "٢",
+    "التحدث": "٣",
   };
 
   // Transform API data if provided
