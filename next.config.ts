@@ -111,7 +111,7 @@ const imageRemotePatterns = [
  * our own instead of /_next/image. Until then, set this back to true only as a
  * deliberate, reviewed decision.
  */
-const allowLocalHosts = false;
+const allowLocalHosts = true;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
