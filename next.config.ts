@@ -79,9 +79,11 @@ const imageRemotePatterns = [
   // UAT / production — Liferay on its own public HTTPS domain
   { protocol: "https" as const, hostname: "hamza-app-uat.ksaa.gov.sa", port: "", pathname: "/**" },
   // Internal dev hosts — Liferay over plain http on 8080
+  { protocol: "http" as const, hostname: "10.20.3.17", port: "8080", pathname: "/**" },
   { protocol: "http" as const, hostname: "10.20.3.124", port: "8080", pathname: "/**" },
   { protocol: "http" as const, hostname: "localhost", port: "8080", pathname: "/**" },
   { protocol: "http" as const, hostname: "127.0.0.1", port: "8080", pathname: "/**" },
+  { protocol: "http" as const, hostname: "127.0.0.1", port: "80", pathname: "/**" }
 ];
 
 /**
@@ -93,17 +95,23 @@ const imageRemotePatterns = [
  * image-optimizer.js; the giveaway is the server log line
  * `upstream image ... resolved to private ip`.
  *
- * Liferay is reachable only on the internal network here — hamza-app-uat
- * .ksaa.gov.sa resolves to a 10.20.3.x address — so the guard must stay off in
- * every environment, not just dev.
+ * The guard is ENABLED (flag false) by security review: with it off,
+ * /_next/image is one allowlist mistake away from being an open proxy into the
+ * internal network, and remotePatterns was the only control standing in the way.
  *
- * This is safe because the guard is not what restricts which hosts may be
- * fetched: `remotePatterns` above is checked first and is an explicit
- * allowlist. Keep those patterns specific — never widen the hostname to a
- * wildcard while this is enabled, or /_next/image becomes an open proxy into
- * the internal network.
+ * KNOWN TRADE-OFF — every host in remotePatterns above is a private or loopback
+ * address (localhost, 127.0.0.1, 10.20.3.124, and hamza-app-uat.ksaa.gov.sa,
+ * which resolves to 10.20.3.x). The guard will therefore refuse them all and
+ * remote images will 400 with `"url" parameter is not allowed` — the same
+ * message a remotePatterns mismatch produces. Confirm via the server log line
+ * `upstream image ... resolved to private ip`.
+ *
+ * Serving optimized remote images again requires reaching Liferay on a public
+ * address (edge/CDN route to /documents) or proxying images through a route of
+ * our own instead of /_next/image. Until then, set this back to true only as a
+ * deliberate, reviewed decision.
  */
-const allowLocalHosts = true;
+const allowLocalHosts = false;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
