@@ -25,6 +25,7 @@ import Button from "@/app/components/button/Button";
 import TextInput from "@/app/components/text-input/TextInput";
 import "@/app/components/card/card.css";
 import { t } from "@/app/_lib/translationContext";
+import { HAMZA_ORG_VERIFY_HELP_ENABLED } from "@/lib/feature-flags";
 
 interface TypeOfOrg {
   id: number;
@@ -237,7 +238,9 @@ export default function HamzaOrgContent({
                       size="lg"
                       variant="default"
                       aria-label={verificationData.labelText}
-                      aria-describedby="certificate-number-help"
+                      {...(HAMZA_ORG_VERIFY_HELP_ENABLED
+                        ? { "aria-describedby": "certificate-number-help" }
+                        : {})}
                       required
                     />
                   </div>
@@ -253,26 +256,28 @@ export default function HamzaOrgContent({
                   />
                 </div>
 
-                <div className="!flex !flex-row !items-center !gap-2">
-                  <img
-                    width={14}
-                    height={14}
-                    src="/assets/icons/stroke-standard/help-circle-stroke-rounded.svg"
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <p
-                    id="certificate-number-help"
-                    className="text-sm-medium !font-normal !text-[#384250]"
-                  >
-                    {tx(
-                      "hamza-org-verify-help",
-                      isRTL
-                        ? "ادخل رقم الشهادة للتحقق من موثوقية الشهادة واعتمادها"
-                        : "Enter the certificate number to verify its authenticity and accreditation"
-                    )}
-                  </p>
-                </div>
+                {HAMZA_ORG_VERIFY_HELP_ENABLED && (
+                  <div className="!flex !flex-row !items-center !gap-2">
+                    <img
+                      width={14}
+                      height={14}
+                      src="/assets/icons/stroke-standard/help-circle-stroke-rounded.svg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <p
+                      id="certificate-number-help"
+                      className="text-sm-medium !font-normal !text-[#384250]"
+                    >
+                      {tx(
+                        "hamza-org-verify-help",
+                        isRTL
+                          ? "ادخل رقم الشهادة للتحقق من موثوقية الشهادة واعتمادها"
+                          : "Enter the certificate number to verify its authenticity and accreditation"
+                      )}
+                    </p>
+                  </div>
+                )}
               </form>
             </div>
           </div>

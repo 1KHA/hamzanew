@@ -103,6 +103,16 @@ export const FOOTER_TERMS_AND_FAQ_ENABLED = false;
  */
 export const INSTITUTIONS_RESOURCES_AND_CTA_ENABLED = false;
 
+/**
+ * The help line under the certificate-number field on /hamza-org
+ * ("ادخل رقم الشهادة للتحقق من موثوقية الشهادة واعتمادها") — hidden temporarily.
+ *
+ * The field, its label and the تحقق من الشهادة button all stay. The input's
+ * aria-describedby pointed at this text, so it is dropped with it rather than
+ * left dangling; the field keeps its aria-label either way.
+ */
+export const HAMZA_ORG_VERIFY_HELP_ENABLED = false;
+
 /** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
 export const PAGE_FEEDBACK_ENABLED = false;
 
