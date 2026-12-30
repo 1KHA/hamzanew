@@ -7,6 +7,7 @@ import DgaBreadcrumbs from "@/app/components/breadcrumbs/BreadCrumbs";
 import ClientOnly from "../ClientOnly";
 import { t } from "@/app/_lib/translationContext.js";
 import { st } from "@/app/_lib/static-text";
+import { isHiddenRoute } from "@/lib/feature-flags";
 
 export type Crumb = { label: string; path?: string; disabled?: boolean };
 
@@ -110,9 +111,14 @@ export default function PageHero({
   }, [hero.description, translations]);
 
   const resolvedDate = hero.date ? t(hero.date, translations) : undefined;
-  const resolvedExternalLink = hero.externalLink
-    ? { ...hero.externalLink, label: t(hero.externalLink.label, translations) }
-    : undefined;
+  // A hero CTA pointing at a switched-off section (lib/feature-flags.ts) is
+  // suppressed: the middleware already 404s those routes, so rendering the
+  // button would advertise a dead end. External URLs match no route prefix and
+  // are unaffected. Re-enabling the flag brings the button back on its own.
+  const resolvedExternalLink =
+    hero.externalLink && !isHiddenRoute(hero.externalLink.href)
+      ? { ...hero.externalLink, label: t(hero.externalLink.label, translations) }
+      : undefined;
   const resolvedBreadcrumbs = hero.breadcrumbs?.map((crumb) => ({
     ...crumb,
     label: t(crumb.label, translations),

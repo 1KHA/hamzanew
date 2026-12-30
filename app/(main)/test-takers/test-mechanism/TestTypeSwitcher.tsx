@@ -5,6 +5,7 @@ import ContentSwitcher from "@/app/components/content-switcher/ContentSwitcher";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Button from "../../../components/button/Button";
+import { AUTH_AND_BOOKING_ENABLED } from "@/lib/feature-flags";
 
 export interface TabData {
   label: string;
@@ -90,15 +91,19 @@ export default function TestTypeSwitcher({
               ))}
             </div>
 
-            <div className="!mt-[32px]">
-              <Button
-                label={current.buttonText}
-                variant="primary-brand"
-                size="lg"
-                icon="arrow-up-right-01"
-                iconClass="white-icon"
-              />
-            </div>
+            {/* Registration is switched off (lib/feature-flags.ts) — the button
+                has no destination while /test-takers/* registration is hidden. */}
+            {AUTH_AND_BOOKING_ENABLED && (
+              <div className="!mt-[32px]">
+                <Button
+                  label={current.buttonText}
+                  variant="primary-brand"
+                  size="lg"
+                  icon="arrow-up-right-01"
+                  iconClass="white-icon"
+                />
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
