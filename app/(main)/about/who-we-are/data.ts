@@ -1,12 +1,12 @@
 export const VISION_MISSION = [
   {
     title: "الرؤية",
-    description: "الريادة عالميًا في تعزيز مكانة اللغة العربية عبر اختبارات كفاءة عالية الجودة، مبنية على معايير دولية ومعتمدة وموثوقة.",
+    description: "الريادة العالمية في قياس كفاءة اللغة العربية، من خلال اختبارات عالية الجودة، مبنية على معايير دولية معتمدة وموثوقة.",
     icon: "view",
   },
   {
     title: "الرسالة",
-    description: "تقديم اختبارات عربية عالية الجودة، مبنية على معايير دولية، تمكّن المتعلمين والمهنيين من إثبات كفاءتهم، وتفتح أمامهــــــم آفاقًــــا أكـــاديـــميــــة ومهنيــــــة واسعــــــــــة.",
+    description: "تقديم اختبارات عربية موثوقة تساعد الأفراد والجهات على تقييم الكفاءة اللغوية وبناء مسارات أكاديمية ومهنية واسعة.",
     icon: "mail-01",
   },
 ] as const;
@@ -44,12 +44,12 @@ export const MORTAKAZAT = [
 export const VISION_MISSION_EN = [
   {
     title: "Vision",
-    description: "Global leadership in enhancing the status of the Arabic language through high-quality proficiency tests built on international, accredited, and reliable standards.",
+    description: "Global leadership in measuring Arabic language proficiency through high-quality tests built on accredited and reliable international standards.",
     icon: "view",
   },
   {
     title: "Mission",
-    description: "To provide high-quality Arabic tests built on international standards that enable learners and professionals to demonstrate their proficiency and open wide academic and professional horizons for them.",
+    description: "To provide reliable Arabic tests that help individuals and organizations assess language proficiency and build wide academic and professional pathways.",
     icon: "mail-01",
   },
 ] as const;

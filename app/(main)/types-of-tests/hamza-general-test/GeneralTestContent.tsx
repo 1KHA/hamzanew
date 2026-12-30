@@ -101,7 +101,7 @@ function TestSectionCard({ section, locale = "ar" }: { section: TestSection; loc
             <Tag
               variant="neutral"
               size="md"
-              label={`${st("generalTest", "questionCountLabel", locale)} ${section.questionCount}`}
+              label={`${st("generalTest", "questionCountLabel", locale)} (${section.questionCount})`}
               trailIcon={{
                 src: "/assets/icons/stroke-standard/message-question-stroke-rounded.svg",
                 alt: st("generalTest", "questionCountLabel", locale),

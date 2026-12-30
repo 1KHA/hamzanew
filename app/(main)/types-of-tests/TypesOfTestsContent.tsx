@@ -125,6 +125,24 @@ function TestCardComponent({ test, index, locale }: { test: TestQuestionSet; ind
 
   const duration = formatDuration(test.testDurationText);
 
+  /**
+   * Liferay sends the duration as a single string ("155 دقيقة" / "١٥٥ دقيقة").
+   * The design parenthesises only the number and keeps the unit outside it, so
+   * split on the leading digits — Arabic-Indic and Eastern Arabic included,
+   * since \d would miss ١٥٥. A value with no leading number falls back to the
+   * whole string inside the brackets, as before.
+   */
+  const splitDuration = (text: string) => {
+    const match = text?.trim().match(/^([\d٠-٩۰-۹]+)\s*(.*)$/);
+    return match
+      ? { value: match[1], unit: match[2] }
+      : { value: text, unit: "" };
+  };
+
+  const { value: durationValue, unit: durationUnit } = splitDuration(
+    test.testDurationText
+  );
+
   return (
     <article className="card w-full" aria-labelledby={`test-title-${index}`}>
       <div className="flex flex-col gap-[16px] h-[190px]">
@@ -192,7 +210,9 @@ function TestCardComponent({ test, index, locale }: { test: TestQuestionSet; ind
           label={test.testDurationTitleText}
         >
           <div className="duration-row">
-            <p className="text-md-medium">({test.testDurationText})</p>
+            <p className="text-md-medium">
+              ({durationValue}){durationUnit ? ` ${durationUnit}` : ""}
+            </p>
           </div>
         </InfoSection>
       </div>

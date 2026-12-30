@@ -134,9 +134,9 @@ async function getAcademicTestData(): Promise<AcademicTestData> {
       numberOfTestItemsValueText:
         testSectionsContentFields?.numberOfTestItemsValueText || "75 فقرة",
       availableTestsTitleText:
-        testSectionsContentFields?.availableTestsTitleText || "يطبق الاختبار",
+        testSectionsContentFields?.availableTestsTitleText || "يُطبَّق الاختبار",
       inTestingCentersText:
-        testSectionsContentFields?.inTestingCentersText || "في مراكز الاختبار",
+        testSectionsContentFields?.inTestingCentersText || "حضوريًّا في مراكز معتمدة",
       atADistanceText: testSectionsContentFields?.atADistanceText || "عن بُعد",
       testSectionsList: (testSectionsList || []) as TestSectionItem[],
     };
@@ -186,8 +186,8 @@ async function getAcademicTestData(): Promise<AcademicTestData> {
         testDurationValueText: "155",
         numberOfTestItemsText: "عدد فقرات الاختبار",
         numberOfTestItemsValueText: "75 فقرة",
-        availableTestsTitleText: "يطبق الاختبار",
-        inTestingCentersText: "في مراكز الاختبار",
+        availableTestsTitleText: "يُطبَّق الاختبار",
+        inTestingCentersText: "حضوريًّا في مراكز معتمدة",
         atADistanceText: "عن بُعد",
         testSectionsList: [],
       },
