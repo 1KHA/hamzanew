@@ -5,6 +5,7 @@ import FeedbackDynamic from "../feedback/FeedbackDynamic";
 import FooterAccessibilityTools from "./FooterAccessibilityTools";
 import { st } from "@/app/_lib/static-text-server";
 import {
+  FOOTER_TERMS_AND_FAQ_ENABLED,
   LAST_MODIFIED_ENABLED,
   PAGE_FEEDBACK_ENABLED,
 } from "@/lib/feature-flags";
@@ -218,12 +219,16 @@ function Footer({ locale }: FooterProps) {
           <div className="footer-bottom">
             <div className="footer-bottom-content">
               <div className="footer-legal-links">
-                <Link href="/terms-and-conditions" className="footer-link">
-                  {st("footer", "termsConditions", locale)}
-                </Link>
-                <Link href="/faq" className="footer-link">
-                  {st("footer", "faq", locale)}
-                </Link>
+                {FOOTER_TERMS_AND_FAQ_ENABLED && (
+                  <>
+                    <Link href="/terms-and-conditions" className="footer-link">
+                      {st("footer", "termsConditions", locale)}
+                    </Link>
+                    <Link href="/faq" className="footer-link">
+                      {st("footer", "faq", locale)}
+                    </Link>
+                  </>
+                )}
                 <a href="/sitemap-page" className="footer-link">
                   {st("footer", "sitemap", locale)}
                 </a>

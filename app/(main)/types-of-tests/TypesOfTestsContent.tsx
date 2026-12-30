@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ScrollReveal from "../../components/scroll-reveal/ScrollReveal";
 import { st } from "@/app/_lib/static-text-server";
+import { TYPES_OF_TESTS_HEADING_ENABLED } from "@/lib/feature-flags";
 
 /* ==========================================================================
    Types
@@ -217,16 +218,20 @@ export default function TypesOfTestsContent({ data, locale }: TypesOfTestsConten
   return (
     <>
       {/* ── Cards Section ─────────────────────────────────────────── */}
-      <ScrollReveal direction="up" delay={r(0)} duration={DURATION} amount={0}>
-        <h1 id="comparison-title" className="display-sm-bold">
-          {data?.title || st("typesOfTests", "pageTitleFallback", locale)}
-        </h1>
-      </ScrollReveal>
+      {TYPES_OF_TESTS_HEADING_ENABLED && (
+        <>
+          <ScrollReveal direction="up" delay={r(0)} duration={DURATION} amount={0}>
+            <h1 id="comparison-title" className="display-sm-bold">
+              {data?.title || st("typesOfTests", "pageTitleFallback", locale)}
+            </h1>
+          </ScrollReveal>
 
-      {data?.descriptionText && (
-        <ScrollReveal direction="up" delay={r(0.5)} duration={DURATION} amount={0}>
-          <p className="text-md-regular">{data.descriptionText}</p>
-        </ScrollReveal>
+          {data?.descriptionText && (
+            <ScrollReveal direction="up" delay={r(0.5)} duration={DURATION} amount={0}>
+              <p className="text-md-regular">{data.descriptionText}</p>
+            </ScrollReveal>
+          )}
+        </>
       )}
 
       <div

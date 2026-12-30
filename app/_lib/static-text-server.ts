@@ -28,9 +28,9 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
   },
   services: {
     sectionAria: { ar: "اختبارات همزة", en: "Hamza Tests" },
-    heading: { ar: "تعرف على اختبارات همزة", en: "Discover Hamza Tests" },
+    heading: { ar: "تعرف إلى اختبارات همزة", en: "Discover Hamza Tests" },
     description: {
-      ar: "نوفر خدمات إلكترونية للتسجيل في الاختبارات، مع تقديم معلومات واضحة ومبسطة عن كل اختبار",
+      ar: "نوفر خدمات شبكية للتسجيل في الاختبارات، مع تقديم معلومات واضحة ومبسطة عن كل اختبار",
       en: "We provide electronic services for test registration, with clear and simplified information about each test.",
     },
     carouselAria: { ar: "عرض الاختبارات المتاحة", en: "Available tests display" },
@@ -48,7 +48,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     },
     placementTestTitle: { ar: "تحديد المستوى", en: "Placement Test" },
     placementTestDesc: {
-      ar: "اختبار لتحديد مستوى الكفاءة اللغوية العامة باللغة العربية لغير الناطقين بها لاستخدامه في البرامج الأكاديمية.",
+      ar: "اختبار تحديد مستوى الكفاءة اللغوية العامة باللغة العربية لغير الناطقين بها لاستخدامه في البرامج الأكاديمية.",
       en: "A test to determine the general language proficiency level in Arabic for non-native speakers for use in academic programs.",
     },
     vocabularyTestTitle: { ar: "المفردات", en: "Vocabulary Test" },
@@ -250,7 +250,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     nationalPortal: { ar: "بوابة الخدمة الوطنية", en: "National Service Portal" },
     KSAA: { ar: "مجمع الملك سلمان العالمي للغة العربية", en: "King Salman Global Academy for Arabic Language" },
     openData: { ar: "البيانات الحكومية المفتوحة", en: "Open Government Data" },
-    nationalStrategy: { ar: "الاستراتيجية الوطنية للبيانات والذكاء الاصطناعي", en: "National Strategy for Data & AI" },
+    nationalStrategy: { ar: "الإستراتيجية الوطنية للبيانات والذكاء الاصطناعي", en: "National Strategy for Data & AI" },
     opensInNewWindow: { ar: "يفتح في نافذة جديدة", en: "Opens in a new window" },
     colContactSupport: { ar: "الاتصال والدعم", en: "Contact & Support" },
     navContactSupportAria: { ar: "الاتصال والدعم", en: "Contact & Support" },
@@ -326,12 +326,11 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     whoWeAre: { ar: "من نحن", en: "Who We Are" },
     testTraits: { ar: "سمات اختبار همزة", en: "Hamza Test Traits" },
     benefits: { ar: "أهمية اختبارات همزة", en: "Benefits of Hamza Tests" },
-    benefitsSubtitle: { ar: "كيفية الإستفادة من همزة", en: "Benefits of Hamza Test" },
+    benefitsSubtitle: { ar: "كيفية الاستفادة من همزة", en: "Benefits of Hamza Test" },
     benefitsTakersTitle: { ar: "فوائد اختبارات همزة للمختبرين", en: "Benefits of Hamza Tests for Test Takers" },
     benefitsDescription: {
-      ar: "تُعَدّ اختبارات (همزة) مبادرة رائدة يشرف على تطويرها مجمع الملك سلمان العالمي للغة العربية، تهدف إلى توفير أدوات قياس موثوقة للغة العربية تراعي المعايير الدولية، وتعتمد في بنائها على مرجعيات عالمية معتمدة؛ لضمان الجودة والمواءمة مع أفضل الممارسات في تعليم اللغات وقياسها، مستندةً في تطويرها إلى خبرات علمية واستشارية متخصصة؛ بما يعزز مصداقيتها، ويجعلها مرجعًا موثوقًا للمتعلمين والجهات الأكاديمية والمهنية في أنحاء العالم.",
-      // ar: "توفّر اختبارات همزة نهجاً معيارياً وموثوقاً لقياس الكفاءة في اللغة العربية، ويستخدمها أفراد يسعون إلى الدراسة أو العمل أو الهجرة إلى دول ناطقة بالعربية. تدعم هذه الاختبارات المؤسسات في اختيار الطلاب الأنسب، وبناء كوادر قادرة على التواصل بفاعلية في بيئات العمل والتعليم، واستقطاب الكفاءات إلى جهتك.",
-      en: "Hamza tests provide a standardized and reliable approach to measuring proficiency in the Arabic language. They are used by individuals seeking to study, work, or immigrate to Arabic-speaking countries. These tests support institutions in selecting the most suitable students, building workforces capable of communicating effectively in professional and educational environments, and attracting talent to your organization.",
+      ar: "توفّر اختبارات همزة نهجًا معياريًّا وموثوقًا لقياس الكفاءة في اللغة العربية، ويستخدمها أفراد يسعون إلى الدراسة أو العمل أو الهجرة إلى دول ناطقة بالعربية. تدعم هذه الاختبارات الجهات في اختيار الطلاب الأنسب، وبناء كوادر قادرة على التواصل بفاعلية في بيئات العمل والتعليم.",
+      en: "Hamza tests provide a standardized and reliable approach to measuring proficiency in the Arabic language. They are used by individuals seeking to study, work, or immigrate to Arabic-speaking countries. These tests support organizations in selecting the most suitable students and building workforces capable of communicating effectively in professional and educational environments.",
     },
     benefitsOrgTitle: { ar: "فوائد اختبارات همزة للجهات", en: "Benefits of Hamza Tests for Organizations" },
     benefitsOrgSubtitle: { ar: "كيفية الاستفادة من همزة", en: "How to Benefit from Hamza" },
@@ -354,8 +353,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
       en: "The advisory committee aims to benefit from providing consultations and raising recommendations and activities related to developing measurement tools and approved standards, contributing to the sustainability of improvement and development in future directions in this field, to adopt the best periodic practices in measuring Arabic language skills.",
     },
     heroInstitutionsDescription: {
-      ar: "تعتمد بعض المؤسسات حول العالم على اختبار همزة لتقييم الكفاءة في اللغة العربية تشمل هذه المؤسسات: الجامعات، الجهات الحكومية، الهيئات المهنية، شركات التوظيف، وجهات الهجرة في الدول الناطقة بالعربية أو المهتمة بها.",
-      en: "Some institutions around the world rely on the Hamza test to assess competence in the Arabic language. These institutions include: universities, government agencies, professional bodies, recruitment companies, and immigration authorities in Arabic-speaking countries or those interested in it.",
+      ar: "تعتمد بعض الجهات حول العالم على اختبار همزة لتقييم الكفاءة في اللغة العربية، شمل هذه الجهات: الجامعات، الجهات الحكومية، الهيئات المهنية، شركات التوظيف، وجهات الهجرة في الدول الناطقة بالعربية أو المهتمة بها.",
+      en: "Some organizations around the world rely on the Hamza test to assess competence in the Arabic language. These organizations include: universities, government agencies, professional bodies, recruitment companies, and immigration authorities in Arabic-speaking countries or those interested in it.",
     },
     heroAmbassadorsDescription: {
       ar: "تهدف اللجنة الاستشارية إلى الاستفادة بتقديم الاستشارات ورفع التوصيات والأنشطة المتعلقة بتطوير أدوات القياس والمعايير المعتمدة، بما يُسهم في استدامة التحسين والتطوير في التوجهات المستقبلية في هذا المجال، لتبني أفضل الممارسات الدورية في قياس مهارات اللغة العربية لمختلف الفئات.",
@@ -369,8 +368,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     /* ── Institutions page ────────────────────────────────────────────────────── */
     institutionsMetaTitle: { ar: "المؤسسات والدول التي تقبل همزة", en: "Institutions & Countries Accepting Hamza" },
     institutionsMetaDescription: {
-      ar: "تعتمد بعض المؤسسات حول العالم على اختبار همزة لتقييم الكفاءة في اللغة العربية تشمل هذه المؤسسات: الجامعات، الجهات الحكومية، الهيئات المهنية، شركات التوظيف، وجهات الهجرة في الدول الناطقة بالعربية أو المهتمة بها.",
-      en: "Some institutions around the world rely on the Hamza test to assess competence in the Arabic language. These institutions include: universities, government agencies, professional bodies, recruitment companies, and immigration authorities in Arabic-speaking countries or those interested in it.",
+      ar: "تعتمد بعض الجهات حول العالم على اختبار همزة لتقييم الكفاءة في اللغة العربية، شمل هذه الجهات: الجامعات، الجهات الحكومية، الهيئات المهنية، شركات التوظيف، وجهات الهجرة في الدول الناطقة بالعربية أو المهتمة بها.",
+      en: "Some organizations around the world rely on the Hamza test to assess competence in the Arabic language. These organizations include: universities, government agencies, professional bodies, recruitment companies, and immigration authorities in Arabic-speaking countries or those interested in it.",
     },
     institutionsSectionTitle: { ar: "كن جزءًا من مجتمع همزة", en: "Be part of the Hamza community" },
     institutionsHeading: { ar: "أبرز الجهات التي طبقت اختبار همزة", en: "The most prominent Institutions that implemented the hamza test" },
@@ -785,7 +784,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     pageTitleFallback: { ar: "قارن بين اختبارات همزة", en: "Compare Hamza Tests" },
     listAria: { ar: "قائمة اختبارات همزة", en: "Hamza tests list" },
     registerBtn: { ar: "التسجيل في الاختبار", en: "Register for the test" },
-    moreInfo: { ar: "المزيد من المعلومات", en: "More information" },
+    moreInfo: { ar: "المزيد", en: "More" },
     moreInfoAria: { ar: "المزيد من المعلومات عن", en: "More information about" },
     videoTitle: { ar: "آلية التسجيل", en: "Registration Process" },
     videoAria: { ar: "فيديو شرح آلية التسجيل في اختبارات همزة", en: "Video explaining the registration process for Hamza tests" },

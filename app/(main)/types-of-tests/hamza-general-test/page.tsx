@@ -6,6 +6,7 @@ import "@/app/styles/Button.css";
 import { fetchContentWithKey } from "@/app/_lib/content-service";
 import { extractFields, extractList } from "@/app/_lib/helper-service";
 import { cookies } from "next/headers";
+import { TEST_TYPE_CTA_ENABLED } from "@/lib/feature-flags";
 
 export const metadata: Metadata = {
   title: "اختبار همزة العام",
@@ -150,32 +151,34 @@ export default async function HamzaGeneralTestPage() {
         </div>
       </section>
 
-      {/* Section 2: Call to Action */}
-      <section
-        className="content gap-[32px] !py-[40px]"
-        aria-labelledby="cta-title"
-      >
-        <div className="flex flex-col gap-[24px] bg-[#074D31] rounded-[16px] md:rounded-[24px] px-[24px] md:px-[80px] custom-container section-spacing-5xl cta-bg-pattern">
-          <div className="flex flex-col md:flex-row items-center gap-[32px] text-center md:text-start">
-            <div className="flex flex-col gap-4">
-              <h2 id="cta-title" className="display-sm-bold !text-white">
-                {data.areYouReady?.titleText || "هل أنت مستعد لاختبار همزة العام؟"}
-              </h2>
-              <p className="text-md-regular !text-white md:text-start text-center max-w-[500px]">
-                {data.areYouReady?.descriptionText ||
-                  "نوفّر برامج إعداد مرنة يمكنك دراستها بالوتيرة التي تناسبك، وبأساليب متنوعة تلائم احتياجاتك. عزّز تجربتك وجهودك الدراسية، واستعد ليوم الاختبار بثقة واطمئنان."}
-              </p>
+      {/* Section 2: Call to Action — hidden by TEST_TYPE_CTA_ENABLED */}
+      {TEST_TYPE_CTA_ENABLED && (
+        <section
+          className="content gap-[32px] !py-[40px]"
+          aria-labelledby="cta-title"
+        >
+          <div className="flex flex-col gap-[24px] bg-[#074D31] rounded-[16px] md:rounded-[24px] px-[24px] md:px-[80px] custom-container section-spacing-5xl cta-bg-pattern">
+            <div className="flex flex-col md:flex-row items-center gap-[32px] text-center md:text-start">
+              <div className="flex flex-col gap-4">
+                <h2 id="cta-title" className="display-sm-bold !text-white">
+                  {data.areYouReady?.titleText || "هل أنت مستعد لاختبار همزة العام؟"}
+                </h2>
+                <p className="text-md-regular !text-white md:text-start text-center max-w-[500px]">
+                  {data.areYouReady?.descriptionText ||
+                    "نوفّر برامج إعداد مرنة يمكنك دراستها بالوتيرة التي تناسبك، وبأساليب متنوعة تلائم احتياجاتك. عزّز تجربتك وجهودك الدراسية، واستعد ليوم الاختبار بثقة واطمئنان."}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4 w-full md:w-auto">
+              <PrepareButton
+                label={data.areYouReady?.buttonText || "التحضير للاختبار"}
+                className="w-full md:w-auto"
+              />
             </div>
           </div>
-
-          <div className="flex flex-col md:flex-row items-stretch md:items-center gap-4 w-full md:w-auto">
-            <PrepareButton
-              label={data.areYouReady?.buttonText || "التحضير للاختبار"}
-              className="w-full md:w-auto"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

@@ -67,6 +67,17 @@ export const LATEST_NEWS_ENABLED = false;
 
 export const LATEST_NEWS_ROUTES = ["/news/latest"];
 
+/**
+ * المختبرون ← اكتشف اختبارات همزة (/test-takers/discover-hamza-tests) — hidden
+ * temporarily.
+ *
+ * Only this sub-page. The rest of the المختبرون menu stays live, as does the
+ * same "هل أنت مستعد" CTA that this page shares with the test-type pages.
+ */
+export const DISCOVER_TESTS_ENABLED = false;
+
+export const DISCOVER_TESTS_ROUTES = ["/test-takers/discover-hamza-tests"];
+
 /* ── Page-level UI sections (not routes) ──────────────────────────────── */
 
 /**
@@ -75,6 +86,22 @@ export const LATEST_NEWS_ROUTES = ["/news/latest"];
  *   "آخر تعديل للموقع: …"  — the line inside the footer copyright block
  */
 export const LAST_MODIFIED_ENABLED = false;
+
+/**
+ * "الشروط و الأحكام" and "الأسئلة الشائعة" in the footer bottom bar — hidden
+ * temporarily. The /terms-and-conditions and /faq pages stay reachable; only
+ * these two footer entry points are withheld. "خريطة الموقع" is unaffected.
+ */
+export const FOOTER_TERMS_AND_FAQ_ENABLED = false;
+
+/**
+ * /about/institutions-and-countries-that-accept-the-hamza — the two resource
+ * cards ("إحصائيات الاختبارات", "احصل على النتائج التي تستحقها") and the closing
+ * CTA ("هل أنت مستعد للانضمام إلينا؟") — hidden temporarily. The institution
+ * logo grid above them stays. Note the CTA button pointed at /sign-in, which is
+ * itself switched off, so it was already a dead end.
+ */
+export const INSTITUTIONS_RESOURCES_AND_CTA_ENABLED = false;
 
 /** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
 export const PAGE_FEEDBACK_ENABLED = false;
@@ -98,6 +125,30 @@ export const DGA_BADGE_ENABLED = false;
  */
 export const HOME_NEWS_READ_MORE_ENABLED = false;
 
+/**
+ * The "هل أنت مستعد لاختبار همزة ...؟" call-to-action section and its
+ * "التحضير للاختبار" button — hidden temporarily on the three test-type pages:
+ *   /types-of-tests/hamza-general-test
+ *   /types-of-tests/hamza-placement-test
+ *   /types-of-tests/hamza-vocabulary-test
+ *
+ * The same section on /types-of-tests/hamza-academic-test,
+ * /test-takers/discover-hamza-tests and /test-takers/test-mechanism is NOT
+ * covered by this flag and stays visible.
+ */
+export const TEST_TYPE_CTA_ENABLED = false;
+
+/**
+ * The "قارن بين اختبارات همزة" heading and its description paragraph on
+ * /types-of-tests — hidden temporarily.
+ *
+ * Only those two lines: the comparison cards below them stay. Because that
+ * heading is the page's only <h1> and the <section> was labelled by it, page.tsx
+ * falls back to an aria-label while this is off, so the section keeps an
+ * accessible name.
+ */
+export const TYPES_OF_TESTS_HEADING_ENABLED = false;
+
 /** Every route prefix that is switched off right now. */
 function hiddenRoutes(): string[] {
   return [
@@ -105,6 +156,7 @@ function hiddenRoutes(): string[] {
     ...(RESEARCH_PAGES_ENABLED ? [] : RESEARCH_PAGES_ROUTES),
     ...(SITE_SEARCH_ENABLED ? [] : SITE_SEARCH_ROUTES),
     ...(LATEST_NEWS_ENABLED ? [] : LATEST_NEWS_ROUTES),
+    ...(DISCOVER_TESTS_ENABLED ? [] : DISCOVER_TESTS_ROUTES),
   ];
 }
 

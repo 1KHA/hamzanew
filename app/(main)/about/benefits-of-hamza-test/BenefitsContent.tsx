@@ -90,7 +90,7 @@ function OrgCard({ number, content, icon }: { number: string; content: string; i
 export default function BenefitsContent() {
   const [title, setTitle] = useState("فوائد اختبارات همزة للمختبرين");
   const [description, setDescription] = useState(
-    "توفّر اختبارات همزة نهجاً معيارياً وموثوقاً لقياس الكفاءة في اللغة العربية، ويستخدمها أفراد يسعون إلى الدراسة أو العمل أو الهجرة إلى دول ناطقة بالعربية. تدعم هذه الاختبارات المؤسسات في اختيار الطلاب الأنسب، وبناء كوادر قادرة على التواصل بفاعلية في بيئات العمل والتعليم، واستقطاب الكفاءات إلى جهتك."
+    "توفّر اختبارات همزة نهجًا معياريًّا وموثوقًا لقياس الكفاءة في اللغة العربية، ويستخدمها أفراد يسعون إلى الدراسة أو العمل أو الهجرة إلى دول ناطقة بالعربية. تدعم هذه الاختبارات الجهات في اختيار الطلاب الأنسب، وبناء كوادر قادرة على التواصل بفاعلية في بيئات العمل والتعليم."
   );
   const [benefits, setBenefits] = useState<Benefit[]>(INITIAL_BENEFITS);
   const [orgBenefits, setOrgBenefits] = useState<OrgBenefit[]>(INITIAL_ORG_BENEFITS);

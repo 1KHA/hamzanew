@@ -4,6 +4,7 @@ import { fetchContentWithKey } from "@/app/_lib/content-service";
 import { extractFields, extractListWithSubListOriginalKeys } from "@/app/_lib/helper-service";
 import { st } from "@/app/_lib/static-text-server";
 import TypesOfTestsContent from "./TypesOfTestsContent";
+import { TYPES_OF_TESTS_HEADING_ENABLED } from "@/lib/feature-flags";
 import "@/app/components/card/card.css";
 import "@/app/styles/Button.css";
 import "./types-of-tests.css";
@@ -76,7 +77,14 @@ export default async function TypesOfTestsPage() {
   const data = await getTypesOfTestsData();
 
   return (
-    <section className="bg-color-grey-50" aria-labelledby="comparison-title">
+    <section
+      className="bg-color-grey-50"
+      // #comparison-title is the hidden <h1>; without it aria-labelledby would
+      // point at nothing, so name the section directly instead.
+      {...(TYPES_OF_TESTS_HEADING_ENABLED
+        ? { "aria-labelledby": "comparison-title" }
+        : { "aria-label": st("typesOfTests", "pageTitleFallback", locale) })}
+    >
       <div className="content !py-[40px] md:!py-[80px] flex flex-col gap-[24px] md:gap-[32px]">
         <TypesOfTestsContent data={data} locale={locale} />
       </div>
