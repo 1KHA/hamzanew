@@ -334,7 +334,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     },
     benefitsOrgTitle: { ar: "فوائد اختبارات همزة للجهات", en: "Benefits of Hamza Tests for Organizations" },
     benefitsOrgSubtitle: { ar: "كيفية الاستفادة من همزة", en: "How to Benefit from Hamza" },
-    institutions: { ar: "المؤسسات والدول التي تقبل همزة", en: "Institutions & Countries Accepting Hamza" },
+    institutions: { ar: "الجهات المستفيدة من اختبار همزة", en: "Organizations Benefiting from the Hamza Test" },
     committee: { ar: "اللجنة الاستشارية الدولية", en: "International Advisory Committee" },
     ambassadors: { ar: "سفراء همزة", en: "Hamza Ambassadors" },
     eParticipation: { ar: "المشاركة الشبكية", en: "E-Participation" },
@@ -366,7 +366,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     },
 
     /* ── Institutions page ────────────────────────────────────────────────────── */
-    institutionsMetaTitle: { ar: "المؤسسات والدول التي تقبل همزة", en: "Institutions & Countries Accepting Hamza" },
+    institutionsMetaTitle: { ar: "الجهات المستفيدة من اختبار همزة", en: "Organizations Benefiting from the Hamza Test" },
     institutionsMetaDescription: {
       ar: "تعتمد جهات متعددة حول العالم على اختبار همزة لتقييم الكفاءة في اللغة العربية، وتشمل: الجامعات، والجهات الحكومية، والهيئات المهنية، وشركات التوظيف، وجهات الهجرة في الدول الناطقة بالعربية أو المهتمة بها.",
       en: "Organizations around the world rely on the Hamza test to assess competence in the Arabic language, including: universities, government agencies, professional bodies, recruitment companies, and immigration authorities in Arabic-speaking countries or those interested in it.",
@@ -391,7 +391,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     openDataTitle: { ar: "البيانات المفتوحة", en: "Open Data" },
     socialMediaTitle: { ar: "وسائل التواصل الاجتماعي", en: "Social Media" },
     servicesStatsTitle: { ar: "إحصائيات الموقع والخدمات", en: "Site & Services Statistics" },
-    consultationTitle: { ar: "الاستشارات الإلكترونية", en: "E-Consultations" },
+    consultationTitle: { ar: "الاستشارات الشبكية", en: "E-Consultations" },
     coCreationTitle: { ar: "التطوير المشترك والافكار", en: "Co-Creation & Ideas" },
     voiceReportsTitle: { ar: "تقارير صوت المستفيد", en: "Voice of the Beneficiary Reports" },
     voiceReportsMetaDesc: {
@@ -402,10 +402,10 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     voiceReportYear: { ar: "تقارير صوت المستفيد لعام ({year})", en: "Voice of the Beneficiary Reports for ({year})" },
     downloadFile: { ar: "تحميل الملف", en: "Download File" },
     consultationsMetaDesc: {
-      ar: "استعرض منصات الاستشارات الإلكترونية المتاحة لإبداء مرئياتك حول مشروعات الأنظمة واللوائح والمشاركة في المبادرات الحكومية.",
+      ar: "استعرض منصات الاستشارات الشبكية المتاحة لإبداء مرئياتك حول مشروعات الأنظمة واللوائح والمشاركة في المبادرات الحكومية.",
       en: "Explore available electronic consultation platforms to share your views on draft regulations, legislations, and participate in government initiatives.",
     },
-    consultationsListAria: { ar: "قائمة منصات الاستشارات الإلكترونية", en: "Electronic consultation platforms list" },
+    consultationsListAria: { ar: "قائمة منصات الاستشارات الشبكية", en: "Electronic consultation platforms list" },
     platformIstitlaaName: { ar: "المنصة الإلكترونية الموحدة - استطلاع", en: "Unified Electronic Platform - Istitlaa" },
     platformIstitlaaDesc: {
       ar: "تتيح منصة (استطلاع) للعموم وللقطاع الخاص والجهات الحكومية إبداء مرئياتهم حيال مشروعات الأنظمة واللوائح وما في حكمها ذات الصلة بالشؤون الاقتصادية والتنموية.",
@@ -432,9 +432,9 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
       ar: "يمكنك تقديم شكوى أو مقترح أو استفسار يسهم في تطوير خدمات واختبارات همزة.",
       en: "You can submit a complaint, suggestion, or inquiry that contributes to developing Hamza services and tests.",
     },
-    consultationCardTitle: { ar: "الاستشارات الإلكترونية", en: "E-Consultations" },
+    consultationCardTitle: { ar: "الاستشارات الشبكية", en: "E-Consultations" },
     consultationCardDesc: {
-      ar: "شارك في الاستشارات الإلكترونية واطلع على التقارير والنتائج.",
+      ar: "شارك في الاستشارات الشبكية واطلع على التقارير والنتائج.",
       en: "Participate in e-consultations and view reports and results.",
     },
     policyCardTitle: { ar: "سياسة المشاركة الشبكية", en: "E-Participation Policy" },
@@ -1630,12 +1630,12 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     aboutWhoWeAre: { ar: "من نحن", en: "Who We Are" },
     aboutTestTraits: { ar: "سمات اختبار همزة", en: "Hamza Test Traits" },
     aboutBenefits: { ar: "أهمية اختبارات همزة", en: "Benefits of Hamza Tests" },
-    aboutInstitutions: { ar: "المؤسسات والدول التي تقبل همزة", en: "Institutions & Countries Accepting Hamza" },
+    aboutInstitutions: { ar: "الجهات المستفيدة من اختبار همزة", en: "Organizations Benefiting from the Hamza Test" },
     aboutCommittee: { ar: "اللجنة الاستشارية الدورية", en: "Periodic Advisory Committee" },
     aboutAmbassadors: { ar: "سفراء همزة", en: "Hamza Ambassadors" },
 
     /* ── E-Participation children ─────────────────────────────────────────── */
-    eParticipationConsultations: { ar: "الإستشارات الإلكترونية", en: "E-Consultations" },
+    eParticipationConsultations: { ar: "الاستشارات الشبكية", en: "E-Consultations" },
     eParticipationCoCreation: { ar: "التطوير المشترك والافكار", en: "Co-Creation & Ideas" },
     eParticipationOpenData: { ar: "البيانات المفتوحة", en: "Open Data" },
     eParticipationPolicy: { ar: "سياسة المشاركة الشبكية", en: "E-Participation Policy" },
