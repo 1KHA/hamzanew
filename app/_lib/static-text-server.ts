@@ -53,8 +53,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     },
     vocabularyTestTitle: { ar: "المفردات", en: "Vocabulary Test" },
     vocabularyTestDesc: {
-      ar: "اختبار معياري لقياس مستويات المفردات لدى الناطقين بغير العربية لأغراض مختلفة.",
-      en: "A standardized test to measure vocabulary levels among non-Arabic speakers for various purposes.",
+      ar: "اختبار معياري لقياس مستوى المفردات العربية للناطقين بغيرها لأغراض مختلفة.",
+      en: "A standardized test to measure the level of Arabic vocabulary among non-native speakers for various purposes.",
     },
   },
   news: {
@@ -337,7 +337,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     institutions: { ar: "المؤسسات والدول التي تقبل همزة", en: "Institutions & Countries Accepting Hamza" },
     committee: { ar: "اللجنة الاستشارية الدولية", en: "International Advisory Committee" },
     ambassadors: { ar: "سفراء همزة", en: "Hamza Ambassadors" },
-    eParticipation: { ar: "المشاركة الالكترونية", en: "E-Participation" },
+    eParticipation: { ar: "المشاركة الشبكية", en: "E-Participation" },
 
     /* ── Hero descriptions ────────────────────────────────────────────────────── */
     heroAboutDescription: {
@@ -385,9 +385,9 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
   },
   eParticipation: {
     /* ── Hero / Breadcrumbs ─────────────────────────────────────────────────── */
-    eParticipationTitle: { ar: "المشاركة الإلكترونية", en: "E-Participation" },
+    eParticipationTitle: { ar: "المشاركة الشبكية", en: "E-Participation" },
     feedbackTitle: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
-    policyTitle: { ar: "سياسة المشاركة الإلكترونية", en: "E-Participation Policy" },
+    policyTitle: { ar: "سياسة المشاركة الشبكية", en: "E-Participation Policy" },
     openDataTitle: { ar: "البيانات المفتوحة", en: "Open Data" },
     socialMediaTitle: { ar: "وسائل التواصل الاجتماعي", en: "Social Media" },
     servicesStatsTitle: { ar: "إحصائيات الموقع والخدمات", en: "Site & Services Statistics" },
@@ -424,7 +424,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     /* ── Landing page ───────────────────────────────────────────────────────── */
     topicsHeading: { ar: "مواضيع المشاركة", en: "Participation Topics" },
     topicsDescription: {
-      ar: "تتيح هذه المنصة للمستفيدين المشاركة في تطوير خدمات ومحتوى همزة من خلال تقديم الشكاوى والمقترحات والاستفسارات، كما تتيح الاطلاع على سياسات المشاركة الإلكترونية والبيانات المفتوحة ووسائل التواصل الاجتماعي وإحصائيات الموقع.",
+      ar: "تتيح هذه المنصة للمستفيدين المشاركة في تطوير خدمات ومحتوى همزة من خلال تقديم الشكاوى والمقترحات والاستفسارات، كما تتيح الاطلاع على سياسات المشاركة الشبكية والبيانات المفتوحة ووسائل التواصل الاجتماعي وإحصائيات الموقع.",
       en: "This platform enables beneficiaries to participate in developing Hamza services and content by submitting complaints, suggestions, and inquiries. It also provides access to e-participation policies, open data, social media channels, and site statistics.",
     },
     feedbackCardTitle: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
@@ -437,9 +437,9 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
       ar: "شارك في الاستشارات الإلكترونية واطلع على التقارير والنتائج.",
       en: "Participate in e-consultations and view reports and results.",
     },
-    policyCardTitle: { ar: "سياسة المشاركة الإلكترونية", en: "E-Participation Policy" },
+    policyCardTitle: { ar: "سياسة المشاركة الشبكية", en: "E-Participation Policy" },
     policyCardDesc: {
-      ar: "اطلع على شروط وضوابط المشاركة الإلكترونية وكيفية التفاعل مع المنصة.",
+      ar: "اطلع على شروط وضوابط المشاركة الشبكية وكيفية التفاعل مع المنصة.",
       en: "Learn about the terms and conditions of e-participation and how to interact with the platform.",
     },
     openDataCardTitle: { ar: "البيانات المفتوحة", en: "Open Data" },
@@ -515,7 +515,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
       ar: "الخصوصية وحماية البيانات: الالتزام بالتعامل مع جميع البيانات والمعلومات المقدّمة بسرية تامة، ووفقًا للأنظمة واللوائح المعمول بها في المملكة العربية السعودية.",
       en: "Privacy & Data Protection: Commit to handling all data and submitted information with complete confidentiality, in accordance with the laws and regulations in force in the Kingdom of Saudi Arabia.",
     },
-    policyRegulationsText: { ar: "للاطلاع على لوائح المشاركة الإلكترونية لدى", en: "To view the E-Participation regulations of" },
+    policyRegulationsText: { ar: "للاطلاع على لوائح المشاركة الشبكية لدى", en: "To view the E-Participation regulations of" },
     dgaLabel: { ar: "هيئة الحكومة الرقمية", en: "Digital Government Authority" },
     dgaAriaLabel: { ar: "هيئة الحكومة الرقمية (يفتح في علامة تبويب جديدة)", en: "Digital Government Authority (opens in new tab)" },
 
@@ -550,7 +550,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     breadcrumbHome: { ar: "الرئيسة", en: "Home" },
     breadcrumbAboutEntity: { ar: "عن الجهة", en: "About the Entity" },
     breadcrumbAboutHamza: { ar: "عن همزة", en: "About Hamza" },
-    breadcrumbEParticipation: { ar: "المشاركة الإلكترونية", en: "E-Participation" },
+    breadcrumbEParticipation: { ar: "المشاركة الشبكية", en: "E-Participation" },
     breadcrumbFeedback: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
     breadcrumbNavAria: { ar: "مسار التنقل", en: "Breadcrumb navigation" },
     feedbackPageHeading: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
@@ -653,7 +653,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
 
     /* ── Footer links ─────────────────────────────────────────────────────────── */
     footerInfo: { ar: "لمزيد من المعلومات، يمكنك مراجعة", en: "For more information, please review" },
-    eParticipationLabel: { ar: "بيان المشاركة الإلكترونية", en: "E-Participation Statement" },
+    eParticipationLabel: { ar: "بيان المشاركة الشبكية", en: "E-Participation Statement" },
     subscriptionRulesLabel: { ar: "قواعد الاشتراك", en: "Subscription Rules" },
     submitAria: { ar: "إرسال التقييم", en: "Submit feedback" },
     submit: { ar: "إرسال", en: "Submit" },
@@ -1618,7 +1618,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
 
     /* ── Categories ───────────────────────────────────────────────────────── */
     categoryAbout: { ar: "عن الجهة", en: "About the Entity" },
-    categoryEParticipation: { ar: "المشاركة الإلكترونية", en: "E-Participation" },
+    categoryEParticipation: { ar: "المشاركة الشبكية", en: "E-Participation" },
     categoryTestTypes: { ar: "أنواع اختبارات همزة", en: "Types of Hamza Tests" },
     categoryTestPreparation: { ar: "الإستعداد للإختبار", en: "Test Preparation" },
     categoryResearch: { ar: "الأبحاث", en: "Research" },
@@ -1638,7 +1638,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     eParticipationConsultations: { ar: "الإستشارات الإلكترونية", en: "E-Consultations" },
     eParticipationCoCreation: { ar: "التطوير المشترك والافكار", en: "Co-Creation & Ideas" },
     eParticipationOpenData: { ar: "البيانات المفتوحة", en: "Open Data" },
-    eParticipationPolicy: { ar: "سياسة المشاركة الإلكترونية", en: "E-Participation Policy" },
+    eParticipationPolicy: { ar: "سياسة المشاركة الشبكية", en: "E-Participation Policy" },
     eParticipationStats: { ar: "إحصائيات أداء البوابة والخدمات", en: "Portal & Services Statistics" },
     eParticipationSocialMedia: { ar: "وسائل التواصل", en: "Social Media" },
     eParticipationVoiceReports: { ar: "تقارير صوت المستفيد", en: "Voice of the Beneficiary Reports" },
