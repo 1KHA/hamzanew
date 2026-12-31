@@ -113,6 +113,14 @@ export const INSTITUTIONS_RESOURCES_AND_CTA_ENABLED = false;
  */
 export const HAMZA_ORG_VERIFY_HELP_ENABLED = false;
 
+/**
+ * The "المشاركة الشبكية" card in the /about card grid — hidden temporarily.
+ *
+ * Only this entry point. /e-participation itself stays live and reachable from
+ * the footer and the sitemap, so this is not a route flag.
+ */
+export const ABOUT_EPARTICIPATION_CARD_ENABLED = false;
+
 /** "هل كانت الصفحة مفيدة؟ / 100% من المستخدمين قالوا نعم" — hidden temporarily. */
 export const PAGE_FEEDBACK_ENABLED = false;
 

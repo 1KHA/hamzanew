@@ -391,7 +391,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     openDataTitle: { ar: "البيانات المفتوحة", en: "Open Data" },
     socialMediaTitle: { ar: "وسائل التواصل الاجتماعي", en: "Social Media" },
     servicesStatsTitle: { ar: "إحصائيات الموقع والخدمات", en: "Site & Services Statistics" },
-    consultationTitle: { ar: "الاستشارات الشبكية", en: "E-Consultations" },
+    consultationTitle: { ar: "المشاركة الشبكية", en: "E-Consultations" },
     coCreationTitle: { ar: "التطوير المشترك والافكار", en: "Co-Creation & Ideas" },
     voiceReportsTitle: { ar: "تقارير صوت المستفيد", en: "Voice of the Beneficiary Reports" },
     voiceReportsMetaDesc: {
@@ -424,8 +424,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     /* ── Landing page ───────────────────────────────────────────────────────── */
     topicsHeading: { ar: "مواضيع المشاركة", en: "Participation Topics" },
     topicsDescription: {
-      ar: "تتيح هذه المنصة للمستفيدين المشاركة في تطوير خدمات ومحتوى همزة من خلال تقديم الشكاوى والمقترحات والاستفسارات، كما تتيح الاطلاع على سياسات المشاركة الشبكية والبيانات المفتوحة ووسائل التواصل الاجتماعي وإحصائيات الموقع.",
-      en: "This platform enables beneficiaries to participate in developing Hamza services and content by submitting complaints, suggestions, and inquiries. It also provides access to e-participation policies, open data, social media channels, and site statistics.",
+      ar: "تتيح المنصة للمستفيدين الإسهام في تطوير خدماتها ومحتواها عبر تقديم الشكاوى والمقترحات والاستفسارات، كما تُمكّنهم من الاطلاع على سياسات المشاركة الشبكية، والبيانات المفتوحة، وقنوات التواصل الاجتماعي، وإحصائيات الموقع.",
+      en: "The platform enables beneficiaries to contribute to developing its services and content by submitting complaints, suggestions, and enquiries, and lets them view the e-participation policies, open data, social media channels, and site statistics.",
     },
     feedbackCardTitle: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
     feedbackCardDesc: {
@@ -495,8 +495,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
 
     /* ── Policy page ────────────────────────────────────────────────────────── */
     policyIntro: {
-      ar: "تحرص منصة اختبار همزة على تعزيز مشاركة المستفيدين في تطوير تجربة الاختبارات اللغوية، من خلال تمكينهم من تقديم آرائهم ومقترحاتهم عبر المنصة الإلكترونية، بما يسهم في تحسين جودة الاختبارات، ورفع كفاءة المحتوى، وتطوير الخدمات المقدّمة.",
-      en: "The Hamza Test platform is keen on enhancing beneficiary participation in developing the language testing experience, by enabling them to submit their opinions and suggestions through the electronic platform, contributing to improving test quality, raising content efficiency, and developing the provided services.",
+      ar: "تحرص منصة اختبار همزة على تمكين المستفيدين من تقديم آرائهم ومقترحاتهم؛ لتحسين جودة الاختبارات، وتطوير الخدمات.",
+      en: "The Hamza Test platform is committed to enabling beneficiaries to submit their views and suggestions, in order to improve test quality and develop its services.",
     },
     policyConditionsHeading: { ar: "شروط وضوابط المشاركة المجتمعية:", en: "Community Participation Terms & Conditions:" },
     policyCondition1: {
@@ -555,8 +555,8 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     breadcrumbNavAria: { ar: "مسار التنقل", en: "Breadcrumb navigation" },
     feedbackPageHeading: { ar: "الشكاوى والمقترحات", en: "Feedback & Suggestions" },
     feedbackPageIntro: {
-      ar: "نحرص في موقع اختبارات همزة على تحسين تجربتك بشكل مستمر. من خلال هذا النموذج يمكنك إرسال شكوى، ملاحظة، أو اقتراح بكل سهولة، وسيتم مراجعتها من قبل الفريق المختص في أقرب وقت ممكن. رأيك يهمنا، ويساعدنا في تطوير اختبارات همزة والارتقاء بجودة المحتوى والخدمة المقدّمة لك.",
-      en: "At Hamza platform, we are constantly working to improve your experience. Through this form, you can easily submit a complaint, note, or suggestion, and it will be reviewed by the specialized team as soon as possible. Your opinion matters to us and helps us develop Hamza tests and raise the quality of content and services provided to you.",
+      ar: "يسعدنا استقبال ملاحظاتكم ومقترحاتكم للإسهام في تحسين التجربة وتطوير المحتوى والخدمة.",
+      en: "We welcome your feedback and suggestions, which help us improve the experience and develop our content and service.",
     },
 
     /* ── Feedback form ──────────────────────────────────────────────────────── */
@@ -610,7 +610,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     contactUsHeading: { ar: "تواصل معنا", en: "Contact Us" },
     contactMobile: { ar: "رقم الجوال", en: "Mobile Number" },
     contactSms: { ar: "رسالة قصيرة", en: "SMS" },
-    contactEmail: { ar: "البريد الالكتروني", en: "Email" },
+    contactEmail: { ar: "البريد الشبكي", en: "Email" },
     contactFax: { ar: "فاكس", en: "Fax" },
     contactLocation: { ar: "الموقع", en: "Location" },
     locationRiyadh: { ar: "الرياض", en: "Riyadh" },

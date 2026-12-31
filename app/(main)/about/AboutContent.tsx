@@ -3,6 +3,7 @@
 import Card from "@/app/components/card/Card";
 import ScrollReveal from "@/app/components/scroll-reveal/ScrollReveal";
 import { st } from "@/app/_lib/static-text";
+import { ABOUT_EPARTICIPATION_CARD_ENABLED } from "@/lib/feature-flags";
 
 const STAGGER  = 0.08;
 const DURATION = 0.7;
@@ -17,13 +18,18 @@ const ABOUT_PAGES = [
   { id: "e-participation",         icon: "share-08",             key: "eParticipation",        link: "/e-participation" },
 ] as const;
 
+/** The grid minus any card that is switched off (see lib/feature-flags.ts). */
+const VISIBLE_ABOUT_PAGES = ABOUT_PAGES.filter(
+  (page) => page.id !== "e-participation" || ABOUT_EPARTICIPATION_CARD_ENABLED
+);
+
 export default function AboutContent() {
   return (
     <nav
       className="section-spacing-5xl responsive-cards-grid"
       aria-label={st("about", "navAria")}
     >
-      {ABOUT_PAGES.map((page, i) => (
+      {VISIBLE_ABOUT_PAGES.map((page, i) => (
         <ScrollReveal key={page.id} direction="up" delay={i * STAGGER} duration={DURATION} amount={0}>
           <Card
             icon={page.icon}
