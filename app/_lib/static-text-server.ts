@@ -22,7 +22,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     slideOf: { ar: "الشريحة", en: "Slide" },
     of: { ar: "من", en: "of" },
     slideDescription: {
-      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها. وتهدف المنصة إلى التعريف باختبارات همزة وتطبيقها، كما تتيح توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة",
+      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها، بهدف التعريف باختبارات همزة وتطبيقها، وإتاحة توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة.",
       en: "Hamza Test Platform is one of the technical tools supporting the King Salman Global Academy for Arabic Language initiative in building and activating standard Arabic language tests. The platform aims to introduce and implement Hamza tests, and provides qualitative data and indicators to support specialists, researchers, and related entities.",
     },
   },
@@ -341,11 +341,11 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
 
     /* ── Hero descriptions ────────────────────────────────────────────────────── */
     heroAboutDescription: {
-      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها. وتهدف المنصة إلى التعريف باختبارات همزة وتطبيقها، كما تتيح توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة",
+      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها، بهدف التعريف باختبارات همزة وتطبيقها، وإتاحة توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة.",
       en: "Hamza Test Platform is one of the technical tools supporting the King Salman Global Academy for Arabic Language initiative in building and activating standard Arabic language tests. The platform aims to introduce and implement Hamza tests, and provides qualitative data and indicators to support specialists, researchers, and related entities.",
     },
     heroWhoWeAreDescription: {
-      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها. وتهدف المنصة إلى التعريف باختبارات همزة وتطبيقها، كما تتيح توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة",
+      ar: "منصة اختبارات همزة هي إحدى الأدوات التقنية الداعمة لمبادرة مجمع الملك سلمان العالمي للغة العربية في بناء الاختبارات المعيارية للغة العربية وتفعيلها، بهدف التعريف باختبارات همزة وتطبيقها، وإتاحة توفير بيانات ومؤشرات نوعية لدعم المختصين والباحثين والجهات ذات العلاقة.",
       en: "Hamza Test Platform is one of the technical tools supporting the King Salman Global Academy for Arabic Language initiative in building and activating standard Arabic language tests. The platform aims to introduce and implement Hamza tests, and provides qualitative data and indicators to support specialists, researchers, and related entities.",
     },
     heroCommitteeDescription: {
@@ -821,7 +821,7 @@ export const STATIC_TEXT: Record<string, Record<string, { ar: string; en: string
     headerSubtitle: { ar: "اختبار همزة العام", en: "Hamza General Test" },
     headerTitle: { ar: "أقسام الاختبار", en: "Test Sections" },
     headerDescription: {
-      ar: "صُمّم اختبار \"همزة\" ليقدّم تقييمًا شاملًا لمستوى الكفاءة اللغوية في اللغة العربية من خلال أربعة أقسام رئيسية:",
+      ar: "صُمّم اختبار \"همزة\" ليقدّم تقييمًا شاملًا لمستوى الكفاية اللغوية في اللغة العربية من خلال أربعة أقسام رئيسية:",
       en: "The Hamza Test is designed to provide a comprehensive assessment of Arabic language proficiency through four main sections:",
     },
     /* ── aria-labels ───────────────────────────────────────────────────────── */

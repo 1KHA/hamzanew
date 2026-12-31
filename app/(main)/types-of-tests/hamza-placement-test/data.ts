@@ -76,16 +76,16 @@ export function getTestInfo(locale?: "ar" | "en"): InfoCard[] {
       description: st("placementTest", "infoQuestionsDesc", locale),
     },
     {
-      icon: "cursor-in-window",
-      iconAlt: st("placementTest", "infoRemoteTitle", locale),
-      title: st("placementTest", "infoRemoteTitle", locale),
-      description: st("placementTest", "infoRemoteDesc", locale),
-    },
-    {
       icon: "building-06",
       iconAlt: st("placementTest", "infoCentersTitle", locale),
       title: st("placementTest", "infoCentersTitle", locale),
       description: st("placementTest", "infoCentersDesc", locale),
+    },
+    {
+      icon: "cursor-in-window",
+      iconAlt: st("placementTest", "infoRemoteTitle", locale),
+      title: st("placementTest", "infoRemoteTitle", locale),
+      description: st("placementTest", "infoRemoteDesc", locale),
     },
   ];
 }

@@ -275,16 +275,16 @@ export default function AcademicTestContent({
           description: `${testSections.numberOfTestItemsValueText}`,
         },
         {
-          icon: "cursor-in-window",
-          iconAlt: "أيقونة شاشة - تطبيق الاختبار عن بُعد",
-          title: testSections.availableTestsTitleText,
-          description: testSections.atADistanceText,
-        },
-        {
           icon: "building-06",
           iconAlt: "أيقونة مبنى - تطبيق الاختبار في مراكز الاختبار",
           title: testSections.availableTestsTitleText,
           description: testSections.inTestingCentersText,
+        },
+        {
+          icon: "cursor-in-window",
+          iconAlt: "أيقونة شاشة - تطبيق الاختبار عن بُعد",
+          title: testSections.availableTestsTitleText,
+          description: testSections.atADistanceText,
         },
       ]
     : testInfo;

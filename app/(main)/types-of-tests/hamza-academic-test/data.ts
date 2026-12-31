@@ -71,15 +71,15 @@ export const TEST_INFO: InfoCard[] = [
     description: "(75)",
   },
   {
-    icon: "cursor-in-window",
-    iconAlt: "أيقونة شاشة - تطبيق الاختبار عن بُعد",
-    title: "يُطبَّق الاختبار",
-    description: "عن بُعد",
-  },
-  {
     icon: "building-06",
     iconAlt: "أيقونة مبنى - تطبيق الاختبار في مراكز الاختبار",
     title: "يُطبَّق الاختبار",
     description: "حضوريًّا في مراكز معتمدة",
+  },
+  {
+    icon: "cursor-in-window",
+    iconAlt: "أيقونة شاشة - تطبيق الاختبار عن بُعد",
+    title: "يُطبَّق الاختبار",
+    description: "عن بُعد",
   },
 ];
