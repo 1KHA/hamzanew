@@ -85,7 +85,7 @@ export default function WhoWeAreContent({
   const pillarsTitle =
     apiData?.pillars?.title ||
     t("hamza-pillars-title", translations) ||
-    (isEnglish ? "Why Hamza Test?" : "مرتكزات اختبارات همزة؟");
+    (isEnglish ? "Why Hamza Test?" : "مرتكزات اختبارات (همزة)");
   const pillarsList: ValueItem[] =
     apiData?.pillars?.list && apiData.pillars.list.length > 0
       ? apiData.pillars.list.map((p) => ({
