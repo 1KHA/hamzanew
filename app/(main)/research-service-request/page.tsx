@@ -80,11 +80,10 @@ export default async function ResearchServiceRequest(): Promise<ReactElement> {
       <main id="main-content" className="content" aria-label={st("researchServiceRequest", "ariaPage", staticLocale)}>
         <div className="py-10 md:py-10 flex flex-col gap-16">
 
-          <section aria-labelledby="duration-title">
+          {/* The visible heading was folded into formDescription below; the
+              section keeps formHeading as its accessible name. */}
+          <section aria-label={st("researchServiceRequest", "formHeading", staticLocale)}>
             <div className="!pb-[32px]">
-              <h2 id="services-heading" className="text-xl-semibold ">
-                {st("researchServiceRequest", "formHeading", staticLocale)}
-              </h2>
               <div className="flex flex-col gap-[16px]">
                 <p className="text-md-regular text-[#475467]">
                   {st("researchServiceRequest", "formDescription", staticLocale)}
